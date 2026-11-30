@@ -331,35 +331,36 @@ export default function GuidePage() {
           <div className="mt-12 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Price rows */}
             <div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-usi-cream-muted">
-                2-Hour Session（税込）
+              <table className="w-full border-collapse text-sm tabular-nums sm:text-base">
+                <caption className="pb-3 text-left text-lg font-semibold text-usi-cream">
+                  2時間の予約（税込）
+                </caption>
+                <thead>
+                  <tr className="border-y border-usi-hairline-dark text-usi-cream-muted">
+                    <th scope="col" className="py-3 text-left font-medium">開始時刻</th>
+                    <th scope="col" className="py-3 text-right font-semibold text-[#bac5cc]">平日</th>
+                    <th scope="col" className="py-3 text-right font-semibold text-[#c9c1b8]">土日祝</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { start: '17時前', weekday: '¥14,000', weekend: '¥18,000' },
+                    { start: '17時以降', weekday: '¥16,000', weekend: '¥20,000' },
+                  ].map(({ start, weekday, weekend }) => (
+                    <tr key={start} className="border-b border-usi-hairline-dark">
+                      <th scope="row" className="whitespace-nowrap py-4 text-left font-medium text-usi-cream">{start}</th>
+                      <td className="whitespace-nowrap py-4 text-right font-semibold text-[#bac5cc]">{weekday}</td>
+                      <td className="whitespace-nowrap py-4 text-right font-semibold text-[#c9c1b8]">{weekend}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-sm leading-relaxed text-usi-cream-muted">
+                料金は、ご予約の開始時刻で決まります。
               </p>
-              <p className="mt-1.5 text-sm font-medium text-usi-cream-muted">
-                2026年11月1日ご利用分から・2時間
-              </p>
-              <div className="mt-5 border-t border-usi-hairline-dark">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-usi-hairline-dark py-5 md:py-6">
-                  <span className="text-base font-semibold tracking-wide text-usi-cream md:text-lg">
-                    平日（開始時刻別）
-                  </span>
-                  <span className="text-3xl font-black leading-none tracking-tight text-usi-cream sm:text-4xl">
-                    ¥14,000〜16,000
-                    <span className="font-light text-usi-accent">-</span>
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-usi-hairline-dark py-5 md:py-6">
-                  <span className="text-base font-semibold tracking-wide text-usi-cream md:text-lg">
-                    土日祝日（開始時刻別）
-                  </span>
-                  <span className="text-3xl font-black leading-none tracking-tight text-usi-cream sm:text-4xl">
-                    ¥18,000〜20,000
-                    <span className="font-light text-usi-accent">-</span>
-                  </span>
-                </div>
-              </div>
               <div className="mt-7 border-l-2 border-usi-accent bg-white/[0.06] px-5 py-5 md:px-6">
                 <p className="text-base font-semibold leading-relaxed text-usi-cream md:text-lg">
-                  詳しい料金・空き状況は、
+                  3時間以上の料金や空き状況は、
                   <a
                     href="https://reserve.united-studio.com/"
                     className="group inline-flex min-h-11 items-center gap-2 text-usi-accent underline underline-offset-4 transition-colors hover:text-usi-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent"
@@ -370,12 +371,6 @@ export default function GuidePage() {
                   でご確認ください。
                 </p>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-usi-cream-muted">
-                13:00〜16:30開始は平日14,000円・土日祝18,000円、17:00以降開始は平日16,000円・土日祝20,000円です。料金は予約の開始時刻を基準に適用されます。
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-usi-cream-muted">
-                2026年10月31日ご利用分までは、2時間 平日14,000円・土日祝18,000円です。3時間以上のコースの料金も予約ページに掲載しています。
-              </p>
             </div>
 
             {/* Included — a primary part of the pricing information */}
