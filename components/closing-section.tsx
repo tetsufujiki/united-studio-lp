@@ -17,10 +17,10 @@ const equipmentCategories = [
 
 export function ClosingSection() {
   return (
-    <section className="relative bg-usi-sand py-24 md:py-32">
+    <section className="relative bg-[#e5e7e7] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         {/* Section header */}
-        <div className="mb-12 md:mb-16">
+        <div className="mb-9 md:mb-12">
           <div className="flex items-center gap-4">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-usi-text-muted">
               Professional Grade Equipment
@@ -50,8 +50,8 @@ export function ClosingSection() {
                 sizes="(max-width: 768px) 33vw, 384px"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
-              <div className="absolute bottom-3 left-3.5">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white">
+              <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3.5">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-white sm:tracking-[0.2em]">
                   {category.label}
                 </span>
               </div>

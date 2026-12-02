@@ -35,7 +35,7 @@ const philosophyItems = [
 
 export function PhilosophySection() {
   return (
-    <section className="relative bg-usi-ink py-28 md:py-36">
+    <section className="relative bg-usi-ink py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         {/* Section header — studio philosophy, editorial statement */}
         <div className="mb-16 md:mb-24">

@@ -1,15 +1,15 @@
 import { Check, ArrowRight, Banknote, CreditCard, Smartphone, Sun, Moon } from "lucide-react";
 export function CtaSection() {
   return (
-    <section aria-labelledby="all-inclusive-heading" className="relative bg-usi-ink py-20 md:py-28">
+    <section aria-labelledby="all-inclusive-heading" className="relative bg-[#26292d] py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         <div className="mb-9 md:mb-12">
           <p className="flex items-center gap-4 text-xs font-semibold tracking-widest text-usi-cream-muted">
             <span className="h-px w-8 bg-usi-accent" aria-hidden="true" />
             料金・サービス
           </p>
-          <h2 id="all-inclusive-heading" className="mt-6 scroll-mt-24 text-3xl font-bold leading-[1.4] tracking-tight text-usi-cream sm:text-4xl md:text-5xl">
-            録音も、仕上げも、撮影も。<br />
+          <h2 id="all-inclusive-heading" className="mt-6 scroll-mt-24 text-3xl font-semibold leading-[1.4] tracking-tight text-usi-cream sm:text-4xl">
+            <span className="inline-block">録音も、</span><span className="inline-block">仕上げも、</span><span className="inline-block">撮影も。</span><br />
             この料金に。
           </h2>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-usi-cream-muted md:text-base">
@@ -17,93 +17,93 @@ export function CtaSection() {
           </p>
         </div>
 
-        <div className="border border-usi-cream/20 bg-white/[0.03]">
+        <div className="bg-[#fafaf8]">
           <div className="grid gap-8 px-5 py-8 sm:px-8 md:gap-10 md:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
             <div>
-              <p className="inline-flex items-center gap-2 border border-usi-accent/40 bg-usi-accent/10 px-3 py-1.5 text-sm font-semibold text-usi-cream">
+              <p className="inline-flex items-center gap-2 border border-usi-accent/40 bg-usi-accent/10 px-3 py-1.5 text-sm font-semibold text-usi-text">
                 <Check aria-hidden="true" className="h-4 w-4 text-usi-accent" />
                 エンジニア付き
               </p>
-              <p className="mt-6 text-lg font-semibold text-usi-cream">2時間の予約</p>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-1 font-bold leading-none tracking-tight text-usi-cream">
+              <p className="mt-6 text-lg font-semibold text-usi-text">2時間の予約</p>
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-1 font-bold leading-none tracking-tight text-usi-text">
                 <span className="text-3xl font-medium text-usi-accent md:text-4xl">¥</span>
                 <span className="text-[clamp(3.5rem,8vw,5rem)] tabular-nums">14,000</span>
                 <span className="ml-1 text-2xl font-medium">〜</span>
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-usi-cream-muted">
+              <p className="mt-4 text-sm leading-relaxed text-usi-text-muted">
                 平日・17時前開始の場合
               </p>
             </div>
 
-            <div className="min-w-0 border-t border-usi-hairline-dark pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <h3 className="text-base font-semibold text-usi-cream md:text-lg">
+            <div className="min-w-0 border-t border-usi-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <h3 className="text-base font-semibold text-usi-text md:text-lg">
                 この料金に、ここまで含まれます。
               </h3>
               <ul className="mt-5 grid grid-cols-1 gap-x-5 gap-y-3 min-[375px]:grid-cols-2">
                 {['レコーディング', '編集', 'ピッチ・リズム修正', 'ミックス', 'マスタリング', '撮影'].map((item) => (
-                  <li key={item} className="flex min-w-0 items-center gap-2.5 text-sm font-medium leading-relaxed text-usi-cream md:text-base">
+                  <li key={item} className="flex min-w-0 items-center gap-2.5 text-sm font-medium leading-relaxed text-usi-text md:text-base">
                     <Check className="h-4 w-4 shrink-0 text-usi-accent" strokeWidth={2} aria-hidden="true" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm leading-relaxed text-usi-cream-muted">
+              <p className="mt-6 text-sm leading-relaxed text-usi-text-muted">
                 ご予約時間内で、録音から仕上げ・撮影まで、ご希望に合わせて時間を配分します。
               </p>
             </div>
           </div>
 
-          <div className="grid gap-8 border-t border-usi-cream/20 px-5 py-7 sm:px-8 md:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-10">
+          <div className="grid gap-8 border-t border-usi-hairline px-5 py-7 sm:px-8 md:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-10">
             <div className="min-w-0">
               <table className="w-full table-fixed border-collapse text-left text-sm">
-                <caption className="mb-3 text-left text-xs font-medium leading-relaxed text-usi-cream-muted">
+                <caption className="mb-3 text-left text-xs font-medium leading-relaxed text-usi-text-muted">
                   2時間料金 · ご予約の開始時刻が基準です
                 </caption>
                 <thead>
-                  <tr className="border-b border-usi-hairline-dark text-xs text-usi-cream-muted">
-                    <th scope="col" className="w-[30%] py-3 font-medium">開始時刻</th>
-                    <th scope="col" className="py-3 text-right font-semibold text-[#bac5cc]">平日</th>
-                    <th scope="col" className="py-3 text-right font-semibold text-[#c9c1b8]">土日祝</th>
+                  <tr className="border-b border-usi-hairline text-xs text-usi-text-muted">
+                    <th scope="col" className="w-[36%] py-3 font-medium">開始時刻</th>
+                    <th scope="col" className="py-3 text-right font-semibold text-[#44535c]">平日</th>
+                    <th scope="col" className="py-3 text-right font-semibold text-[#67544b]">土日祝</th>
                   </tr>
                 </thead>
-                <tbody className="tabular-nums text-usi-cream">
-                  <tr className="border-b border-usi-hairline-dark">
-                    <th scope="row" className="py-3 font-normal text-[#c2c3c2]">
+                <tbody className="tabular-nums text-usi-text">
+                  <tr className="border-b border-usi-hairline">
+                    <th scope="row" className="py-3 font-normal text-usi-text-muted">
                       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                         <Sun aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                         17時前
                       </span>
                     </th>
-                    <td className="py-3 text-right font-semibold text-[#bac5cc]">¥14,000</td>
-                    <td className="py-3 text-right font-semibold text-[#c9c1b8]">¥18,000</td>
+                    <td className="py-3 text-right font-semibold text-[#44535c]">¥14,000</td>
+                    <td className="py-3 text-right font-semibold text-[#67544b]">¥18,000</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="py-3 font-normal text-[#c2c3c2]">
+                    <th scope="row" className="py-3 font-normal text-usi-text-muted">
                       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                         <Moon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                         17時以降
                       </span>
                     </th>
-                    <td className="py-3 text-right font-semibold text-[#bac5cc]">¥16,000</td>
-                    <td className="py-3 text-right font-semibold text-[#c9c1b8]">¥20,000</td>
+                    <td className="py-3 text-right font-semibold text-[#44535c]">¥16,000</td>
+                    <td className="py-3 text-right font-semibold text-[#67544b]">¥20,000</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <div className="flex min-w-0 flex-col justify-center border-t border-usi-hairline-dark pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="text-base font-semibold leading-relaxed text-usi-cream md:text-lg">
+            <div className="flex min-w-0 flex-col justify-center border-t border-usi-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="text-base font-semibold leading-relaxed text-usi-text md:text-lg">
                 詳しい料金・空き状況は、<br className="hidden sm:block" />
                 予約ページでご確認ください。
               </p>
               <a
                 href="https://reserve.united-studio.com/"
-                className="group mt-5 inline-flex min-h-14 w-full items-center justify-between gap-3 bg-usi-accent px-5 py-4 text-sm font-semibold leading-relaxed text-white transition-colors hover:bg-usi-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream md:text-base"
+                className="group mt-5 inline-flex min-h-14 w-full lg:w-fit items-center justify-between gap-3 bg-usi-accent-strong px-5 py-4 text-sm font-semibold leading-relaxed text-white transition-colors hover:bg-usi-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent-strong md:text-base"
               >
                 詳しい料金・空き状況を見る
                 <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </a>
-              <p className="mt-3 text-xs leading-relaxed text-usi-cream-muted">
+              <p className="mt-3 text-xs leading-relaxed text-usi-text-muted">
                 3時間以上のコースも、予約ページから。
               </p>
             </div>

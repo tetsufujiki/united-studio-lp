@@ -20,10 +20,10 @@ export default function Home() {
       <HeroSection />
       <TrustSection />
       <CtaSection />
+      <RankingSection />
       <ClosingSection />
       <AboutSection />
       <PhilosophySection />
-      <RankingSection />
       <ReviewsSection />
       <LocationSection />
       <OnlineBookingSection newTone />

@@ -3,42 +3,44 @@ import { ArrowRight } from "lucide-react";
 
 export function TrustSection() {
   return (
-    <section aria-labelledby="production-style-heading" className="bg-usi-sand-soft py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-        <h2 id="production-style-heading" className="sr-only">当日完成を支えるUSIの制作体制</h2>
-        <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-12 lg:gap-20">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-usi-text-muted">Record to Master</p>
-            <p className="mt-3 flex items-baseline gap-1 font-bold leading-none tracking-tighter text-usi-text">
-              <span className="text-[clamp(5rem,12vw,9rem)]">99</span>
-              <span className="text-[clamp(2.5rem,5vw,4rem)] text-usi-accent">%</span>
-            </p>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-usi-text md:text-base">
-              通常の2時間セッションで、約99%のお客様が完成音源を当日お持ち帰りいただいています。
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-usi-text-muted">
-              当スタジオの運営実績に基づく概数。
-              <Link href="/faq#time" className="underline underline-offset-4 hover:text-usi-accent-strong">例外はFAQへ</Link>
-            </p>
+    <>
+      <section aria-labelledby="production-style-heading" className="border-t border-usi-hairline-dark bg-usi-ink text-usi-cream">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24 lg:px-16">
+          <p className="flex items-center gap-5 font-mono text-[11px] tracking-[0.22em] text-usi-cream-muted">
+            ONE ENGINEER <span aria-hidden="true" className="h-px flex-1 bg-usi-hairline-dark" />
+          </p>
+          <h2 id="production-style-heading" className="mt-12 text-[clamp(2.6rem,6vw,5.25rem)] font-light leading-[1.28] tracking-tight md:mt-16">
+            <span className="block">録る人が、</span><span className="block pl-[1em] font-medium">仕上げる人。</span>
+          </h2>
+          <p className="mt-9 max-w-sm text-sm leading-loose text-usi-cream-muted md:ml-auto md:mt-12 md:text-base">
+            録音から編集・ミックス・マスタリングまで、一人のエンジニアが一貫して担当します。
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="record-to-master-heading" className="bg-[#e6e8e6] text-usi-text">
+        <div className="mx-auto max-w-6xl px-6 py-10 md:px-12 md:py-14 lg:px-16">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-usi-text-muted">Record to Master</p>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <h2 id="record-to-master-heading" className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+              <span className="text-lg font-medium md:text-xl">完成音源を当日お持ち帰り</span>
+              <span className="whitespace-nowrap text-5xl font-medium leading-none tracking-tight tabular-nums md:text-6xl">
+                99<span className="text-2xl md:text-3xl">%</span><span className="ml-1.5 text-base tracking-normal">以上</span>
+              </span>
+            </h2>
+            <div>
+              <p className="text-sm leading-relaxed">通常の2時間セッションをご利用のお客様の実績です。</p>
+              <Link href="/faq#time" className="mt-2 inline-block text-xs text-usi-text-muted underline underline-offset-4 hover:text-usi-accent-strong">収録時間についてのFAQ</Link>
+            </div>
           </div>
-          <div className="border-t border-usi-hairline pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-4 lg:pl-16">
-            <p className="font-mono text-[clamp(1.4rem,3vw,2.25rem)] font-semibold leading-tight tracking-tight text-usi-text">ONE ENGINEER</p>
-            <h3 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-usi-text md:text-3xl">
-              録る人が、<br className="hidden md:block" />仕上げる人。
-            </h3>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-usi-text-muted md:text-base">
-              録音から編集・ミックス・マスタリングまで、一人のエンジニアが一貫して担当します。
-            </p>
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-usi-hairline pt-4">
+            <p className="text-sm text-usi-text-muted">初心者歓迎・完全予約制。プロ品質を、想像より身近に。</p>
+            <Link href="/guide" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-usi-accent-strong">
+              初めての方へ・ご利用ガイド <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-usi-hairline pt-6 md:mt-14">
-          <p className="text-sm text-usi-text-muted">初心者歓迎・完全予約制。プロ品質を、想像より身近に。</p>
-          <Link href="/guide" className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-usi-text underline underline-offset-4 transition-colors hover:text-usi-accent-strong">
-            初めての方へ・ご利用ガイド
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

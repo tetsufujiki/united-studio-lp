@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export function AboutSection() {
   return (
-    <section className="relative bg-usi-sand py-24 md:py-32">
+    <section className="relative bg-usi-sand-soft py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         {/* Section header */}
-        <div className="mb-14 md:mb-20">
+        <div className="mb-10 md:mb-14">
           <div className="flex items-center gap-4">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-usi-text-muted">
               Engineer
@@ -18,7 +18,7 @@ export function AboutSection() {
         </div>
 
         {/* Main content — asymmetric editorial layout */}
-        <div className="grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
+        <div className="grid gap-9 md:grid-cols-3 md:gap-10 lg:gap-16">
           {/* Left column — photo and stats */}
           <div className="md:col-span-1">
             <div className="relative aspect-square w-full max-w-[280px] overflow-hidden border border-usi-hairline bg-usi-sand-soft md:max-w-none">
@@ -37,8 +37,16 @@ export function AboutSection() {
               />
             </div>
 
+            <div className="mt-5">
+              <p className="text-xs font-medium tracking-wide text-usi-text-muted">
+                ユナイテッドスタジオ（株）
+              </p>
+              <h3 className="mt-2 text-3xl font-medium tracking-wide text-usi-text md:text-4xl">
+                藤木 哲
+              </h3>
+            </div>
             {/* Achievement stats — hairline rows */}
-            <div className="mt-8 border-t border-usi-hairline">
+            <div className="mt-6 border-t border-usi-hairline">
               <div className="flex items-baseline justify-between gap-4 border-b border-usi-hairline py-4">
                 <span className="text-xs font-medium tracking-wide text-usi-text-muted">
                   スタジオご利用者
@@ -60,16 +68,6 @@ export function AboutSection() {
 
           {/* Right column — text content */}
           <div className="flex flex-col justify-start md:col-span-2">
-            {/* Name and title */}
-            <div className="mb-8 border-l-2 border-usi-accent pl-5">
-              <p className="text-sm font-medium tracking-wide text-usi-text-muted">
-                ユナイテッドスタジオ（株）
-              </p>
-              <h3 className="mt-1 text-2xl font-semibold text-usi-text md:text-3xl">
-                藤木 哲
-              </h3>
-            </div>
-
             {/* Bio paragraphs */}
             <div className="space-y-5 text-base leading-relaxed text-usi-text/85 md:text-lg">
               <p>

@@ -71,7 +71,7 @@ for (const [name, comment] of [['empty', ''], ['spaces', ' \n\t　 '], ['null de
   test(`shows a muted rating-only label for ${name}`, () => {
     const html = renderToStaticMarkup(React.createElement(ReviewCard, { review: review('a', comment) }))
     assert.match(html, /星評価のみ/)
-    assert.match(html, /text-usi-cream-muted/)
+    assert.match(html, /text-usi-text-muted/)
     assert.match(html, /匿名のユーザー/)
     assert.match(html, /dateTime="2026-10-15"/)
   })
@@ -84,13 +84,13 @@ for (const rating of [1, 2, 3, 4, 5]) {
     assert.doesNotMatch(html, /星評価のみ/)
   })
 }
-test('keeps long text escaped and enables wrapping without changing the card shell', () => {
+test('keeps long text escaped and enables wrapping in the review column', () => {
   const comment = '<script>test</script>' + '長文'.repeat(1000)
   const html = renderToStaticMarkup(React.createElement(ReviewCard, { review: review('a', comment) }))
   assert.match(html, /&lt;script&gt;/)
   assert.doesNotMatch(html, /<script>/)
   assert.match(html, /overflow-wrap:anywhere/)
-  assert.match(html, /bg-usi-ink\/85 px-7 py-7/)
+  assert.match(html, /<article\b/)
   assert.match(html, /長文/)
 })
 
