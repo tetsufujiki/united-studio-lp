@@ -13,15 +13,15 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto flex min-h-[85svh] max-w-6xl flex-col justify-end px-6 pb-20 pt-36 md:min-h-[90svh] md:justify-center md:px-12 md:pb-24 md:pt-32 lg:px-16">
         <div className="max-w-3xl">
           <p className="text-xs leading-relaxed tracking-wide text-usi-cream/75 sm:text-sm">
-            東京・板橋の、秘密基地のようなスタジオへ。
+            秘密基地のようなスタジオへ
           </p>
           <h1 className="mt-6 text-balance text-[clamp(1.8rem,5.2vw,3.5rem)] font-bold leading-[1.3] tracking-tight text-usi-cream md:mt-8">
             録るだけで終わらない。<br />
             完成まで、その日に。
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-sm leading-relaxed text-usi-cream/85 md:text-base">
-            ボーカルのみのレコーディングも、初めての歌ってみたも。<br />
-            録音からミックス・マスタリングまで、一人のエンジニアが担当。
+            東京都板橋区の、エンジニア付きレコーディングスタジオです。<br />
+            ボーカル録音からミックス・マスタリングまで、一人のエンジニアが担当します。
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10">
             <a data-booking-position="hero" href="https://reserve.united-studio.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-usi-accent px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-usi-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream md:min-h-[52px] md:text-base">
