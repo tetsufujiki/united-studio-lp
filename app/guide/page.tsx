@@ -390,6 +390,17 @@ export default function GuidePage() {
               </p>
             </div>
           </div>
+          <div className="mt-10 flex items-start gap-3 border-t border-usi-hairline-dark pt-6 sm:gap-4 md:mt-12">
+            <Mic aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-usi-accent" strokeWidth={1.5} />
+            <div className="min-w-0 max-w-3xl">
+              <h3 className="text-base font-semibold leading-relaxed text-usi-cream md:text-lg">
+                収録例｜「歌ってみた」1曲
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-usi-cream-muted md:text-base">
+                伴奏に合わせて歌を録音し、テイクを選んで必要な編集を行い、ミックスまで進めます。2時間のセッションで仕上がった完成音源は、その日のうちにお渡しします。
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
