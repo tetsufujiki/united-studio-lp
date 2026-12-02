@@ -2,9 +2,9 @@ import { MapPin, Phone, Train, Bus, ParkingCircle, ExternalLink } from "lucide-r
 
 export function LocationSection() {
   return (
-    <div className="relative bg-usi-sand">
+    <div className="relative bg-[#f1f3f2]">
       {/* SECTION 1: ADDRESS / TELEPHONE */}
-      <section className="relative z-10 py-20 md:py-28">
+      <section className="relative z-10 pb-10 pt-20 md:pb-14 md:pt-28">
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           {/* Section header */}
           <div className="mb-12 md:mb-16">
@@ -107,7 +107,7 @@ export function LocationSection() {
       </section>
 
       {/* SECTION 2: ACCESS */}
-      <section className="relative z-10 py-20 md:py-28">
+      <section className="relative z-10 pb-20 pt-10 md:pb-28 md:pt-14">
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           {/* Section header */}
           <div className="mb-12 md:mb-16">

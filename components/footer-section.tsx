@@ -32,8 +32,8 @@ export function FooterSection() {
 
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           {/* Company name */}
-          <p className="text-sm font-medium tracking-wide text-usi-cream md:text-base">
-            United Studio Inc.
+          <p lang="en" className="font-sans text-[12px] font-semibold uppercase leading-none tracking-[0.3em] text-usi-cream max-[360px]:text-[11px] max-[360px]:tracking-[0.2em] sm:text-[15px]">
+            UNITED STUDIO INC
           </p>
 
           {/* 4 navigation links */}

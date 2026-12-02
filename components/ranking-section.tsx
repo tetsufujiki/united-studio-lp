@@ -37,7 +37,7 @@ const services = [
 
 export function RankingSection() {
   return (
-    <section id="ranking" className="relative bg-usi-sand py-24 md:py-32">
+    <section id="ranking" className="relative bg-[#fafaf8] py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         {/* Section Header — editorial treatment */}
         <div className="mb-14 md:mb-20">
