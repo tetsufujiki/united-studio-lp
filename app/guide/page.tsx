@@ -188,10 +188,7 @@ export default function GuidePage() {
                 icon: CalendarDays,
                 label: '予約変更・キャンセル',
                 value: 'キャンセル料 ¥0',
-                notes: [
-                  '変更・キャンセルは2日前までマイページから。前日・当日は直接ご連絡ください',
-                  '当日キャンセル累計2回で、次回以降のご予約は事前支払いが必要です',
-                ],
+                note: '※次回のご利用に別途条件が適用されます。',
               },
             ].map((item) => (
               <div
@@ -212,12 +209,8 @@ export default function GuidePage() {
                   <span className="block text-base font-bold leading-relaxed text-usi-text md:text-lg">
                     {item.value}
                   </span>
-                  {item.notes && (
-                    <div className="mt-2 space-y-1 text-sm font-medium leading-relaxed text-usi-text-muted">
-                      {item.notes.map((note) => (
-                        <p key={note}>{note}</p>
-                      ))}
-                    </div>
+                  {item.note && (
+                    <p className="mt-2 text-sm font-medium leading-relaxed text-usi-text-muted">{item.note}</p>
                   )}
                 </div>
               </div>
@@ -505,18 +498,18 @@ export default function GuidePage() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
                 前日のご連絡には当日キャンセルの記録は付きません。当日の変更・キャンセルは、管理者がキャンセル処理を行い、1回につき当日キャンセルの記録が1件追加されます。
-                <br />
-                当日キャンセルが累計2回に達した場合、次回以降のご予約は事前のお支払いが必要です。
               </p>
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
-                詳しい取り扱いは「
+                ※ 当日キャンセルの場合、次回のご利用に別途条件が適用されます。
+                <br />
+                詳しくは、
                 <a
                   href="https://reserve.united-studio.com/cancellation-policy"
                   className="text-usi-accent-strong underline underline-offset-4 transition-colors hover:text-usi-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent"
                 >
                   キャンセルポリシー
                 </a>
-                」をご確認ください。
+                をご確認ください。
               </p>
             </div>
           </div>
