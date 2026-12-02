@@ -97,7 +97,14 @@ export const faqSections: FAQSection[] = [
       },
       {
         question: '予約の変更・キャンセルはできますか？',
-        answer: '予約の変更・キャンセルは、ご予約日の2日前までマイページからお手続きいただけます。キャンセル料はいただいておりません。\n\n前日・当日に変更やキャンセルが必要になった場合は、直接ご連絡ください。当日キャンセルが累計2回に達した場合、次回以降のご予約には事前のお支払いが必要です。',
+        answer: '予約の変更・キャンセルは、ご予約日の2日前までマイページからお手続きいただけます。前日・当日は直接ご連絡ください。キャンセル料はかかりませんが、当日キャンセルの場合は次回のご利用に別途条件が適用されます。',
+        link: {
+          label: '詳しくはキャンセルポリシーをご確認ください',
+          href: 'https://reserve.united-studio.com/cancellation-policy',
+          newTab: false,
+          separateLine: true,
+          includeInStructuredData: true,
+        },
       },
     ],
   },
