@@ -98,7 +98,8 @@ export function CtaSection() {
               </p>
               <a
                 href="https://reserve.united-studio.com/"
-                className="group mt-5 inline-flex min-h-14 w-full lg:w-fit items-center justify-between gap-3 bg-usi-accent-strong px-5 py-4 text-sm font-semibold leading-relaxed text-white transition-colors hover:bg-usi-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent-strong md:text-base"
+                data-inline-booking
+                className="group mt-5 inline-flex min-h-14 w-full lg:w-fit items-center justify-between gap-3 rounded-md bg-usi-booking px-5 py-4 text-sm font-semibold leading-relaxed text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent-strong md:text-base"
               >
                 詳しい料金・空き状況を見る
                 <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -130,7 +131,7 @@ export function OnlineBookingSection({ newTone = false }: { newTone?: boolean } 
           </p>
         </div>
         <div className="lg:justify-self-end">
-          <a href="https://reserve.united-studio.com/" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-12 w-full items-center justify-center gap-3 bg-usi-accent px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-usi-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent md:text-base lg:w-auto">
+          <a data-inline-booking href="https://reserve.united-studio.com/" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md bg-usi-booking px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent md:text-base lg:w-auto">
             空き状況・料金を確認する
             <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
