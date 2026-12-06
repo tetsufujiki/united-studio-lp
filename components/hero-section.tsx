@@ -21,7 +21,7 @@ export function HeroSection() {
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-sm leading-relaxed text-usi-cream/85 md:text-base">
             東京都板橋区の、エンジニア付きレコーディングスタジオです。<br />
-            ボーカル録音からミックス・マスタリングまで、一人のエンジニアが担当します。
+            ボーカルのみの録音にも対応し、ミックス・マスタリングまで一人のエンジニアが担当します。
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10">
             <a data-booking-position="hero" href="https://reserve.united-studio.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-usi-accent px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-usi-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream md:min-h-[52px] md:text-base">
