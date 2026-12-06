@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,25 +13,47 @@ const NAV_ITEMS = [
 
 export function MobileNavMenu() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onPointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setMenuOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      triggerRef.current?.focus();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href;
 
   return (
-    <>
+    <div ref={menuRef} className="shrink-0">
       {/* Hamburger button — shown on all screen sizes */}
       <button
+        ref={triggerRef}
+        type="button"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-expanded={menuOpen}
-        aria-controls="nav-menu"
+        aria-controls={menuOpen ? "nav-menu" : undefined}
         aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
-        className="flex items-center justify-center rounded-lg border border-white/15 bg-white/10 p-2 backdrop-blur-sm transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
+        className="flex size-11 items-center justify-center rounded-md border border-usi-hairline-dark text-usi-cream transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-usi-cream"
       >
         {menuOpen ? (
-          <X className="h-5 w-5 text-foreground" aria-hidden="true" />
+          <X className="size-5" aria-hidden="true" />
         ) : (
-          <Menu className="h-5 w-5 text-foreground" aria-hidden="true" />
+          <Menu className="size-5" aria-hidden="true" />
         )}
       </button>
 
@@ -39,21 +61,19 @@ export function MobileNavMenu() {
       {menuOpen && (
         <div
           id="nav-menu"
-          role="menu"
-          className="absolute right-6 top-full z-30 mt-2 border border-white/10 bg-black/90 px-4 py-3 backdrop-blur-md rounded-lg md:right-12"
-          style={{ backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" }}
+          className="absolute right-4 top-full z-30 mt-2 rounded-md border border-usi-hairline-dark bg-usi-ink p-2 md:right-8"
         >
           <div className="flex flex-col gap-0.5">
             {NAV_ITEMS.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
-                role="menuitem"
+                aria-current={isActive(href) ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 whitespace-nowrap ${
+                className={`flex min-h-11 items-center whitespace-nowrap rounded-sm px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-usi-cream ${
                   isActive(href)
-                    ? "text-primary underline underline-offset-4"
-                    : "text-foreground/85 hover:bg-white/5 hover:text-foreground"
+                    ? "bg-white/10 text-usi-cream underline underline-offset-4"
+                    : "text-usi-cream hover:bg-white/10"
                 }`}
               >
                 {label}
@@ -62,6 +82,6 @@ export function MobileNavMenu() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

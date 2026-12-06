@@ -2,78 +2,72 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
 export function StickyCTABar() {
-  const pathname = usePathname();
+  const isHome = usePathname() === "/";
   const [isVisible, setIsVisible] = useState(false);
 
-  const isHidden = pathname === "/guide" || pathname === "/faq";
-
   useEffect(() => {
-    if (isHidden) return;
-    const heroSection = document.getElementById("hero");
-    if (!heroSection) {
-      setIsVisible(true);
-      return;
+    if (!isHome) return;
+    const header = document.querySelector<HTMLElement>("[data-rec-header]");
+    const heroBooking = document.querySelector<HTMLElement>('[data-booking-position="hero"]');
+    const inlineBookings = Array.from(document.querySelectorAll<HTMLElement>("[data-inline-booking]"));
+    const safeEdge = document.querySelector<HTMLElement>("[data-rec-dock-clearance]");
+    if (!header || !heroBooking || !safeEdge) return;
+    let frame = 0;
+
+    function schedule() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const headerBottom = header!.getBoundingClientRect().bottom;
+        const dockTop = safeEdge!.getBoundingClientRect().top;
+        const passedHero = heroBooking!.getBoundingClientRect().bottom <= headerBottom;
+        const inlineVisible = passedHero && inlineBookings.some((link) => {
+          const { top, bottom } = link.getBoundingClientRect();
+          return top >= headerBottom && bottom <= dockTop;
+        });
+        setIsVisible(passedHero && !inlineVisible);
+      });
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Show sticky CTA when hero is NOT intersecting (has left viewport)
-        setIsVisible(!entry.isIntersecting);
-      },
-      {
-        threshold: 0,
-        rootMargin: "0px",
-      }
-    );
-
-    observer.observe(heroSection);
-
+    const observer = new ResizeObserver(schedule);
+    observer.observe(header);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
-  }, [isHidden]);
+  }, [isHome]);
 
-  if (isHidden || !isVisible) {
-    return null;
-  }
+  if (!isHome) return null;
 
   return (
-    <div data-sticky-cta className="fixed bottom-0 left-0 right-0 z-40">
-      {/* Slim reservation bar — matches the USDL ink surface with a hairline top edge */}
-      <div
-        className="border-t px-4 py-3 md:px-8"
-        style={{
-          background: "rgba(20, 22, 28, 0.94)",
-          borderColor: "rgba(244, 239, 230, 0.14)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
-        }}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          {/* Label — hidden on very small screens to keep the bar unobtrusive */}
-          <a
-            data-booking-position="sticky" href="https://reserve.united-studio.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group hidden items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-usi-cream-muted transition-colors duration-200 hover:text-usi-cream sm:flex"
-          >
-            Booking
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-          </a>
-
-          <a
-            data-booking-position="sticky" href="https://reserve.united-studio.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center bg-usi-accent px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-usi-accent-strong sm:w-auto sm:min-w-[220px] md:h-12 md:text-base"
-          >
-            空き状況を確認する
-          </a>
+    <>
+      <div data-rec-dock-clearance aria-hidden="true" className="pointer-events-none invisible fixed bottom-0 h-[calc(var(--rec-dock-height)+env(safe-area-inset-bottom))]" />
+      {isVisible && (
+        <div data-sticky-cta className="fixed inset-x-0 bottom-0 z-40 border-t border-usi-hairline-dark bg-usi-ink/95 px-4 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md md:px-8">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+            <span className="hidden text-sm text-usi-cream-muted sm:block">レコーディングのご予約</span>
+            <a
+              data-booking-position="sticky"
+              href="https://reserve.united-studio.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-md bg-usi-booking px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-usi-cream sm:w-auto"
+            >
+              空き状況・料金を見る
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+            </a>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }

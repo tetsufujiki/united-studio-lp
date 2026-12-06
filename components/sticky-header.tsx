@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { MobileNavMenu } from "@/components/mobile-nav-menu";
@@ -7,38 +5,29 @@ import { MobileNavMenu } from "@/components/mobile-nav-menu";
 // USDL 4.0 × REC Campaign header — unified across all pages
 export function StickyHeader() {
   return (
-    <header className="sticky top-0 z-40 w-full">
+    <header data-rec-header className="sticky top-0 z-40 w-full border-b border-usi-hairline-dark bg-usi-ink/95 backdrop-blur-md">
       <nav
-        className="relative flex items-center justify-between border-b px-6 py-3 md:px-12 lg:px-20"
-        style={{
-          background: "rgba(20, 22, 28, 0.82)",
-          borderColor: "rgba(244, 239, 230, 0.14)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-        }}
+        className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[68px] md:px-8"
         aria-label="サイトナビゲーション"
       >
         {/* Brand icon — USI favicon links to top page */}
         <Link
           href="/"
-          className="flex items-center gap-3 opacity-90 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent/70"
+          className="inline-flex min-h-11 items-center gap-2.5 rounded-sm transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-usi-cream max-[360px]:gap-1.5 sm:gap-3"
           aria-label="USI新河岸音楽工務所 トップへ"
         >
           <Image
             src="/images/usi-logo.png"
-            alt="USI"
-            width={36}
-            height={36}
+            alt=""
+            width={40}
+            height={40}
+            className="size-9 shrink-0 max-[360px]:size-8 sm:size-10"
             priority
           />
-          <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight text-usi-cream">
-              USI新河岸音楽工務所
-            </span>
-            <span className="font-mono text-[10px] font-light uppercase tracking-[0.15em] text-usi-cream-muted sm:text-[11px] sm:tracking-[0.2em]">
-              Boutique Recording, Mixing &amp; Mastering Studio
-            </span>
-          </div>
+          <span className="grid gap-1 whitespace-nowrap">
+            <span lang="en" className="font-sans text-[12px] font-semibold leading-none tracking-[0.3em] text-usi-cream max-[360px]:text-[11px] max-[360px]:tracking-[0.2em] sm:text-[15px]">UNITED STUDIO INC</span>
+            <span className="text-xs leading-none tracking-[0.08em] text-usi-cream-muted">新河岸音楽工務所</span>
+          </span>
         </Link>
 
         {/* Hamburger menu — all screen sizes */}
