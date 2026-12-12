@@ -10,12 +10,12 @@ export function SchemaOrg() {
     address: {
       '@type': 'PostalAddress',
       postalCode: '174-0042',
-      streetAddress: '東坂下1-19-24-110',
+      streetAddress: '東坂下1-19-24 志幸42シャンソン110号室',
       addressLocality: '板橋区',
       addressRegion: '東京都',
       addressCountry: 'JP',
     },
-    telephone: '03-6682-4537',
+    telephone: '+81-3-6682-4537',
     url: 'https://rec.united-studio.com',
     logo: {
       '@type': 'ImageObject',
@@ -26,13 +26,6 @@ export function SchemaOrg() {
     parentOrganization: {
       '@type': 'Organization',
       '@id': 'https://united-studio.com/#organization',
-    },
-    priceRange: '2時間 ¥14,000〜（利用日時・開始時刻による）',
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '13:00',
-      closes: '22:00',
     },
   };
 
@@ -49,7 +42,7 @@ export function SchemaOrg() {
       '@id': 'https://united-studio.com/#organization',
     },
     areaServed: 'JP',
-    availableLanguage: 'ja',
+    url: 'https://rec.united-studio.com/',
   };
 
   const websiteSchema = {
@@ -66,6 +59,16 @@ export function SchemaOrg() {
       '東京・板橋で録音から当日完成まで。料金・空き状況をオンラインで確認できるUSI新河岸音楽工務所のご利用案内。',
   };
 
+  return [localBusinessSchema, serviceSchema, websiteSchema].map((schema) => (
+    <script
+      key={schema['@id']}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+    />
+  ));
+}
+
+export function RecordingHomeJsonLd() {
   const webpageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -82,26 +85,13 @@ export function SchemaOrg() {
       '@type': 'Organization',
       '@id': 'https://united-studio.com/#organization',
     },
+    about: { '@id': 'https://rec.united-studio.com/#service' },
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageSchema) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageSchema).replace(/</g, '\\u003c') }}
+    />
   );
 }

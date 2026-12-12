@@ -10,6 +10,7 @@ import { ClosingSection } from "@/components/closing-section";
 import { FAQSection } from "@/components/faq-section";
 import { ClosingCTASection } from "@/components/closing-cta-section";
 import { FooterSection } from "@/components/footer-section";
+import { RecordingHomeJsonLd } from "@/components/schema-org";
 
 // Serve prerendered HTML and regenerate it alongside the review data.
 export const revalidate = 86400;
@@ -17,6 +18,7 @@ export const revalidate = 86400;
 export default function Home() {
   return (
     <main>
+      <RecordingHomeJsonLd />
       <HeroSection />
       <TrustSection />
       <CtaSection />
