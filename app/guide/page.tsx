@@ -505,13 +505,13 @@ export default function GuidePage() {
             </div>
             <div className="mt-8 border-t border-usi-hairline pt-6">
               <p className="text-sm font-semibold text-usi-text md:text-base">
-                キャンセル料金はいただいておりません。
+                追加のキャンセル料金はいただいておりません。
               </p>
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
                 前日のご連絡には当日キャンセルの記録は付きません。当日の変更・キャンセルは、管理者がキャンセル処理を行い、1回につき当日キャンセルの記録が1件追加されます。
               </p>
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
-                ※ 当日キャンセルの場合、次回のご利用に別途条件が適用されます。
+                当日キャンセル時の事前支払い分は返金できません。ご連絡のある当日キャンセルは累計2回目から、4時間以上の当日キャンセルと無断キャンセルは1回目から、次回のご予約に事前のお支払いが必要です。事前にお支払いのうえ通常どおりご利用いただくと、原則として次回からこの条件を解除します。改定前のご予約には、お申し込み時の条件を適用します。
                 <br />
                 詳しくは、
                 <a
