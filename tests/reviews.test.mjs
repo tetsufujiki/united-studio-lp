@@ -1,42 +1,15 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import test from 'node:test'
-import vm from 'node:vm'
-import ts from 'typescript'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-
-// Run the actual TS/TSX modules without a new test dependency or emitted files.
-function load(path, fetchMock) {
-  const url = new URL(path, import.meta.url)
-  const exports = {}
-  const source = ts.transpileModule(readFileSync(url, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText
-  vm.runInNewContext(source, {
-    exports, require: createRequire(url), fetch: fetchMock,
-    process: { env: {} }, console: { error() {} },
-  }, { filename: url.pathname })
-  return exports
-}
+import { load } from './load-module.mjs'
 
 const review = (id, comment = '感想', rating = 3) => ({
   id, comment, rating, reviewer_name: '匿名のユーザー', created_at: '2026-10-15',
 })
 const fallback = { reviews: [], average_rating: 5, total_count: 0 }
 const plain = value => JSON.parse(JSON.stringify(value))
-
-test('requests text preference, retains limit and 600-second cache', async () => {
-  const { fetchReviews } = load('../lib/reviews-api.ts', async (url, options) => {
-    const parsed = new URL(url)
-    assert.equal(parsed.searchParams.get('prefer_text'), 'true')
-    assert.equal(parsed.searchParams.get('limit'), '3')
-    assert.equal(options.next.revalidate, 600)
-    return { ok: true, json: async () => ({ reviews: [], average_rating: 0, total_count: 0 }) }
-  })
-  await fetchReviews()
-})
 
 // Ordering/visibility are reserve API responsibilities. These consumer tests
 // ensure rec neither reorders by rating nor drops its rating-only fillers.

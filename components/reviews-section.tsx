@@ -11,7 +11,7 @@ const RESERVE_REVIEWS_URL =
  * ReviewsSection — async RSC
  *
  * Fetches up to 3 approved reviews from the reserve site public API at build /
- * revalidation time (ISR, 10-minute cache). On fetch failure the section still
+ * revalidation time (ISR, 24-hour cache). On fetch failure the section still
  * renders — review cards are simply omitted and the badge still shows.
  *
  * To increase the number of cards shown, change the `limit` argument passed to
