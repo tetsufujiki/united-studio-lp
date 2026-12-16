@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: 'https://rec.united-studio.com/ogp.jpg',
         width: 1200,
         height: 630,
-        alt: 'USI新河岸音楽工務所 - プロ基準を、2時間14,000円から。',
+        alt: '東京・板橋のレコーディングスタジオ、USI新河岸音楽工務所。録るだけで終わらない。完成まで、その日に。',
       },
     ],
   },
