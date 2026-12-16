@@ -240,6 +240,9 @@ export function ServicesSection() {
             </span>
           </div>
         </div>
+        <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
+          事前のお支払いが必要なお客様は、初回割引の対象外となります。
+        </p>
       </div>
     </section>
   );
