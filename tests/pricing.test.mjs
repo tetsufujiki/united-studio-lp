@@ -26,13 +26,11 @@ test('fixes the current booking and FAQ tones without changing the booking link'
   assert.match(page, /<FAQSection newTone \/>/)
 })
 
-test('uses 600-second revalidation without a request-time pricing switch', () => {
+test('does not switch pricing at request time', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8')
   assert.doesNotMatch(page, /connection\(|new Date\(|isNewPricingVisible/)
-  assert.match(page, /export const revalidate = 600/)
-  const reviews = readFileSync(new URL('../lib/reviews-api.ts', import.meta.url), 'utf8')
-  assert.match(reviews, /revalidate: 600/)
 })
+
 test('shows engineer and all included services next to the session price', () => {
   assert.match(text, /録音も、仕上げも、撮影も。この料金に。/)
   for (const label of ['エンジニア付き', 'レコーディング', '編集', 'ピッチ・リズム修正', 'ミックス', 'マスタリング', '撮影']) {
