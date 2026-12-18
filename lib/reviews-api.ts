@@ -47,7 +47,7 @@ export async function fetchReviews(limit = 3): Promise<ReviewsResponse> {
 
     // Guard against unexpected response shapes
     if (!data || !Array.isArray(data.reviews)) {
-      console.error('[reviews-api] Unexpected response shape:', JSON.stringify(data).slice(0, 200))
+      console.error('[reviews-api] Unexpected response shape')
       return fallback
     }
 

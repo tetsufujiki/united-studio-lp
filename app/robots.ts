@@ -39,3 +39,4 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: getSitemapUrl(),
   }
 }
+export const dynamic = 'force-static'

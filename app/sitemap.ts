@@ -76,3 +76,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // FINAL RETURN (when dynamic content is added):
   // return [...staticPages, ...newsPages, ...productionPages, ...reviewPages]
 }
+export const dynamic = 'force-static'

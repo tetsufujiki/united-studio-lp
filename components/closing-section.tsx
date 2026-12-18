@@ -3,15 +3,15 @@ import Image from "next/image";
 const equipmentCategories = [
   {
     label: "Studio",
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/studio0-ZOOWNFvPvK3sUitqmggrSwRF8mUD38.jpg",
+    src: "/assets/rec/studio0.jpg",
   },
   {
     label: "Outboard",
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/usi-otIfdpT4abQL3yw8TF7Nv1ccXKWdmK.jpg",
+    src: "/assets/rec/usi.jpg",
   },
   {
     label: "Instrument",
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/sv2_4-FcLCt2J9LHMJsXHEILtup2DQwZFuV1.jpg",
+    src: "/assets/rec/sv2_4.jpg",
   },
 ];
 
