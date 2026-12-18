@@ -1,4 +1,6 @@
 'use client';
+import { CancellationAnswer } from "@/components/cancellation-answer"
+
 
 import { MapPin, Train, Bus, ParkingCircle, ExternalLink, ArrowRight, Check, Mic, Headphones, Wallet, SlidersHorizontal, Download, Smile, CalendarDays } from "lucide-react";
 import Link from "next/link";
@@ -187,8 +189,8 @@ export default function GuidePage() {
               {
                 icon: CalendarDays,
                 label: '予約変更・キャンセル',
-                value: 'キャンセル料 ¥0',
-                note: '※次回のご利用に別途条件が適用されます。',
+                value: '変更は2日前まで・キャンセルは開始時刻の直前まで',
+                note: '返金条件はキャンセルポリシーをご確認ください。',
               },
             ].map((item) => (
               <div
@@ -481,7 +483,7 @@ export default function GuidePage() {
       {/* =========================================================
           07 — 予約変更・キャンセル
          ========================================================= */}
-      <section className="bg-usi-sand py-20 md:py-28">
+      <section className="bg-usi-sand py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           <div className="flex items-center gap-4">
             <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-usi-text-muted">
@@ -493,36 +495,12 @@ export default function GuidePage() {
             <span className="h-px flex-1 bg-usi-hairline" />
           </div>
 
-          <h2 className="mt-10 text-2xl font-bold tracking-tight text-usi-text md:text-3xl">
+          <h2 className="mt-8 text-2xl font-bold tracking-tight text-usi-text md:text-3xl">
             予約変更・キャンセル
           </h2>
 
-          <div className="mt-10 max-w-3xl">
-            <div className="border-l-2 border-usi-accent pl-5 md:pl-6">
-              <p className="text-lg font-bold leading-relaxed text-usi-text md:text-xl">
-                予約の変更・キャンセルは、ご予約日の2日前までマイページからお手続きいただけます。前日・当日は直接ご連絡ください。
-              </p>
-            </div>
-            <div className="mt-8 border-t border-usi-hairline pt-6">
-              <p className="text-sm font-semibold text-usi-text md:text-base">
-                追加のキャンセル料金はいただいておりません。
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
-                前日のご連絡には当日キャンセルの記録は付きません。当日の変更・キャンセルは、管理者がキャンセル処理を行い、1回につき当日キャンセルの記録が1件追加されます。
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-usi-text-muted md:text-base">
-                当日キャンセル時の事前支払い分は返金できません。ご連絡のある当日キャンセルは累計2回目から、4時間以上の当日キャンセルと無断キャンセルは1回目から、次回のご予約に事前のお支払いが必要です。事前のお支払いが必要なお客様は、初回割引の対象外となります。事前にお支払いのうえ通常どおりご利用いただくと、原則として次回からこの条件を解除します。改定前のご予約には、お申し込み時の条件を適用します。
-                <br />
-                詳しくは、
-                <a
-                  href="https://reserve.united-studio.com/cancellation-policy"
-                  className="text-usi-accent-strong underline underline-offset-4 transition-colors hover:text-usi-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent"
-                >
-                  キャンセルポリシー
-                </a>
-                をご確認ください。
-              </p>
-            </div>
+          <div className="mt-8 max-w-3xl border-l-2 border-usi-accent pl-5 md:pl-6">
+            <CancellationAnswer />
           </div>
         </div>
       </section>

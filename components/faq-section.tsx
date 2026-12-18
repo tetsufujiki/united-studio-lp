@@ -1,10 +1,13 @@
 'use client';
+import { CancellationAnswer } from "@/components/cancellation-answer"
+
 
 import { useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 const faqs = [
+  { question: "予約の変更・キャンセルはできますか？", answer: <CancellationAnswer /> },
   {
     question: '用意するものはありますか？',
     answer:
@@ -74,12 +77,12 @@ export function FAQSection({ newTone = false }: { newTone?: boolean } = {}) {
               {/* Answer */}
               <div
                 className={`overflow-hidden transition-all duration-300 ${
-                  openIndex === index ? 'max-h-96' : 'max-h-0'
+                  openIndex === index ? 'max-h-none' : 'max-h-0'
                 }`}
               >
-                <p className="pb-7 pl-9 pr-4 text-base leading-relaxed text-usi-text-muted md:pl-10 md:text-lg">
+                <div className="pb-7 pl-9 pr-4 text-base leading-relaxed text-usi-text-muted md:pl-10 md:text-lg">
                   {faq.answer}
-                </p>
+                </div>
               </div>
             </div>
           ))}

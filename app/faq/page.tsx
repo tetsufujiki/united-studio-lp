@@ -1,4 +1,6 @@
 'use client';
+import { CancellationAnswer } from "@/components/cancellation-answer"
+
 
 import { useState } from 'react';
 import { ChevronDown, ArrowRight, ChevronLeft } from 'lucide-react';
@@ -194,7 +196,7 @@ export default function FAQPage() {
                         aria-labelledby={buttonId}
                         hidden={!isOpen}
                       >
-                        <p className="whitespace-pre-line pb-6 pr-4 text-base leading-relaxed text-usi-text-muted md:pb-7 md:text-lg">
+                        {item.cancellation ? <div className="pb-6 text-usi-text"><CancellationAnswer /></div> : <p className="whitespace-pre-line pb-6 pr-4 text-base leading-relaxed text-usi-text-muted md:pb-7 md:text-lg">
                           {renderAnswer(item.answer)}
                           {item.supportingLink && (
                             <a
@@ -224,7 +226,7 @@ export default function FAQPage() {
                               )}
                             </>
                           )}
-                        </p>
+                        </p>}
                       </div>
                     </div>
                   );
