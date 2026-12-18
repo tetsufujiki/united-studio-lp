@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.USI_STATIC === '1' ? {output:'export'} : {}),
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
+    ...(process.env.USI_STATIC === '1' ? {loader:'custom',loaderFile:'./static-loader.ts'} : {}),
     formats: ['image/avif', 'image/webp'],
     // Quality levels actually used across the app (next/image quality props).
     qualities: [65, 75, 80],

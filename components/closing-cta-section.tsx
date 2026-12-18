@@ -7,7 +7,7 @@ export function ClosingCTASection() {
     <section className="relative overflow-hidden bg-usi-ink py-28 sm:py-32 md:py-40 lg:py-48">
       {/* Background — U87 microphone photo */}
       <Image
-        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/U87-THRA2ltM3QKHqhO8mItRhGDVnKyUJn.jpg"
+        src="/assets/rec/U87.jpg"
         alt=""
         aria-hidden="true"
         fill

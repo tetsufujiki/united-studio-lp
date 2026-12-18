@@ -1,0 +1,8 @@
+/*
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-USI-Delivery: rec-static-v1
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/responsive/*
+  Cache-Control: public, max-age=0, must-revalidate

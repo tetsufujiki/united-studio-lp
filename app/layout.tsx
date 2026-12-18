@@ -120,7 +120,7 @@ export default function RootLayout({
   <div className="relative z-10">{children}</div>
   <StickyCTABar />
   <ScrollToTopButton />
-  {process.env.NODE_ENV === 'production' && <Analytics />}
+  {process.env.NODE_ENV === 'production' && process.env.USI_STATIC !== '1' && <Analytics />}
       </body>
     </html>
   )

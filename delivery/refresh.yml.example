@@ -1,0 +1,3 @@
+# Superseded before activation: never install this example.
+# Cloudflare Cron updates only the public review snapshot.
+# .github/workflows/rec-review-health.yml monitors freshness without deploy keys.
