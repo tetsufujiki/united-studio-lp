@@ -8,7 +8,7 @@ const faqs = [
   {
     question: '用意するものはありますか？',
     answer:
-      '伴奏音源（カラオケ）をご用意ください。あとは喉を潤すお水などをご持参いただければ大丈夫です。',
+      <>伴奏音源（カラオケ）は、ご予約確定後に<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>からお送りいただくとスムーズです。当日のUSBメモリでの持ち込みも可能です。喉を潤すお水もあると安心です。</>,
   },
   {
     question: '初めてですが大丈夫ですか？',

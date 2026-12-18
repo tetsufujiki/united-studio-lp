@@ -241,9 +241,9 @@ export default function GuidePage() {
           <div className="mt-10 border-t border-usi-hairline">
             {[
               { step: '01', title: 'ご予約', description: '空き状況・利用時間・料金を確認して、オンラインでお申し込み。スタジオの承認後に予約が確定します。' },
-              { step: '02', title: 'ご来店', description: 'ご予約時間までにスタジオへお越しください。' },
+              { step: '02', title: 'ご準備・ご来店', description: <>ご予約確定後に<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>から伴奏音源や歌詞をお送りいただくと、当日の収録がスムーズです。USBメモリでお持ちいただくこともできます。ご予約時間までにお越しください。</> },
               { step: '03', title: 'レコーディング', description: 'エンジニアが進行をサポート。声の表情を活かすテイクを選び、必要な編集・ピッチ修正を行います。' },
-              { step: '04', title: '完成データお渡し', description: '同じエンジニアが、提出・公開目的に合わせてミックス・マスタリングまで担当。通常のボーカル収録は2時間で当日完成まで進めます。複雑な制作などは追加セッションをご相談します。' },
+              { step: '04', title: '仕上げ・お受け取り', description: <>同じエンジニアが用途に合わせてミックス・マスタリングまで担当。通常のボーカル収録は2時間で当日完成を目指します。複雑な制作では追加セッションをご相談します。<br />納品のお知らせが届いたら、<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>から音源や動画をダウンロードしてください。保存期間は原則30日間です。</> },
             ].map((item) => (
               <div
                 key={item.step}

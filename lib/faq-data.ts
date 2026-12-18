@@ -114,8 +114,8 @@ export const faqSections: FAQSection[] = [
     title: '音源について',
     items: [
       {
-        question: 'カラオケ音源はどうやって持っていったら良いですか？',
-        answer: '音源は、事前にお送りいただければ、あらかじめ録音準備を行えるため、当日の収録をスムーズに始められます。送付には[[LINE]]をご利用いただくのが簡単です。当日、USBメモリでお持ちいただいても構いません。',
+        question: 'カラオケ音源はどのように送ればいいですか？',
+        answer: 'ご予約確定後、[[マイページ]]でご利用日を選び、音源や歌詞、楽譜、参考動画などをお送りください。Google Driveやギガファイル便の共有リンクも送れます。\n\n事前にお送りいただくと当日の録音がスムーズです。当日、USBメモリでお持ちいただいても構いません。',
       },
       {
         question: 'カラオケ音源はどこで入手できますか？',
@@ -137,12 +137,12 @@ export const faqSections: FAQSection[] = [
     title: 'データについて',
     items: [
       {
-        question: '完成したものはどのように受け取れますか？',
-        answer: 'ファイル転送サービスやAirDropなどを利用してその場でお渡ししております。USBメモリなどご希望の方法がある場合はお申し付けください。',
+        question: '完成した音源や動画はどのように受け取れますか？',
+        answer: '納品のお知らせがメールで届いたら、[[マイページ]]から音源や動画をスマートフォンやパソコンにダウンロードできます。対応する形式なら、その場で再生して確認できます。容量が大きい場合はWi-Fiのご利用がおすすめです。',
       },
       {
-        question: 'データの保管期間はありますか？',
-        answer: '音声データは可能な限り保管しておりますが保証はしておりません。完成データはお客様ご自身でも保管をお願いいたします。なお、映像データは容量の都合上、お渡し後数日を目安に削除しております。必ず当日中の確認と保存をお願いいたします。',
+        question: '納品ファイルはいつまで保存されますか？',
+        answer: 'マイページでの保存期間は納品から原則30日間です。表示されている期限までに、ご自身の端末に保存して、正常に開けることをご確認ください。',
       },
       {
         question: '先日録音した音素材は貰えますか？',
@@ -229,7 +229,7 @@ export function generateFAQPageSchema() {
           item.supportingLink && `${item.supportingLink.label}: ${item.supportingLink.href}`,
           item.followUpAnswer,
           item.link?.includeInStructuredData && `${item.link.label}: ${item.link.href}`,
-        ].filter(Boolean).join('\n\n').replace('[[LINE]]', 'LINE: https://page.line.me/568repew'),
+        ].filter(Boolean).join('\n\n').replaceAll('[[マイページ]]', 'マイページ'),
       },
     }))
   );
