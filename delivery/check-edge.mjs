@@ -29,6 +29,15 @@ for(const path of ['/','/guide','/faq','/sitemap.xml','/robots.txt','/missing-ch
  assert.match(res.headers.get('x-robots-tag'),/noindex/)
  }
 }
+assert.equal((await get('/api/reviews',false)).status,404)
+const health=await get('/api/reviews/health')
+assert.equal(health.status,200)
+assert.equal((await health.json()).healthy,true)
+const reviews=await get('/api/reviews')
+assert.equal(reviews.status,200)
+const data=await reviews.json()
+assert(data.reviews.length && data.reviews.every(r=>Object.keys(r).sort().join(',')==='comment,created_at,rating,reviewer_name'))
+console.log('reviews',data.reviews.length)
 const assets=Object.keys(files).filter(p=>/^(out\/(responsive|assets\/rec)\/)|\.woff2$/.test(p))
 for(let i=0;i<assets.length;i+=4)await Promise.all(assets.slice(i,i+4).map(async p=>{
  const res=await get(p.slice(3))

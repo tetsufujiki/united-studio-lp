@@ -70,6 +70,7 @@ test('keeps long text escaped and enables wrapping in the review column', () => 
 test('retains the mobile single-column / desktop three-column layout and three-review request', () => {
   const section = readFileSync(new URL('../components/reviews-section.tsx', import.meta.url), 'utf8')
   assert.match(section, /fetchReviews\(3\)/)
-  assert.match(section, /grid-cols-1[^"\n]*md:grid-cols-3/)
-  assert.match(section, /reviews.length > 0/)
+  const view = readFileSync(new URL('../components/review-list.tsx', import.meta.url), 'utf8')
+  assert.match(view, /grid-cols-1[^"\n]*md:grid-cols-3/)
+  assert.match(view, /reviews.length > 0/)
 })

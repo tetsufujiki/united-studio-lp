@@ -23,7 +23,7 @@ for(const slug of ['index','guide','faq']){
  if(slug==='index'){
    assert(html.includes('href="https://reserve.united-studio.com/"'))
    assert(html.includes('href="https://page.line.me/568repew"'))
-   assert.equal((html.match(/<time /g)||[]).length,3,'review snapshot unavailable')
+   assert(!html.includes('<time ') && html.includes('お客様のレビュー'), 'static snapshot forbidden')
  }
  for(const [s] of html.matchAll(/\/responsive\/assets\/[\w/-]+\.jpg-\d+\.webp/g))paths.add(s)
 }
@@ -34,6 +34,7 @@ for(const s of paths){
  mkdirSync(dest.slice(0,dest.lastIndexOf('/')),{recursive:true})
  await sharp('public'+src).rotate().resize({width:Number(width),withoutEnlargement:true}).webp({quality:88}).toFile(dest)
 }
+if(stage==='production')writeFileSync('out/_headers',readFileSync('delivery/headers.txt'))
 const manifest={}
 for(const f of readdirSync('out',{recursive:true,withFileTypes:true})){
  if(f.isDirectory())continue

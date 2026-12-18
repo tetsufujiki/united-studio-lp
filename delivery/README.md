@@ -1,6 +1,6 @@
-# rec：静的配信候補（本番未承認）
+# rec：静的配信候補（配信候補）
 
-基点 4b991ca。現在の配信・既存レビュー更新はVercelのまま。専用ブランチでのみ検証。承認前は本番接続、公開ワークフローの有効化、料金変更、既存Blob削除をしない。
+基点 4b991ca。旧Vercelのプロジェクト、Blob、環境変数、ドメインを復旧用に維持。検証と公開承認は別。
 
 ## 再現と検査
 
@@ -13,6 +13,7 @@
 ## 資産と更新
 
 - public/assets/rec の U87、studio0、usi、sv2_4 は公開Blobと同一SHA-256のJPEG（合計2,240,998 bytes）。元の権利情報を保持し旧URLを維持。表示用は静的版のみ実際のsrcsetからWebPを生成、拡大なし。元画像変更時はURL世代を分けるか配信後に対象URLの更新を確認。
-- Reserveの公開レビューを読取専用でビルド時に取得。静的版はISRが動かないため、refresh.yml.example は毎日04:19 JST予定・手動可の案。新しいランナーでNextキャッシュを復元せず、レビュー3件がない、または整合性検査に失敗した場合は配信せず前版を維持。定期実行は遅れる可能性あり。失敗時はActions通知を確認し原因解消後に再実行。
-- 本番承認後のみ、最新main・既存CI・DNSと復旧先を照合し、rec専用の配信権限をrec-production環境に限定。初回は経路なしで静的資産を準備し、対象ホストのみ経路設定後、`node delivery/integrity.mjs production --live` で照合。日次更新は手動で正常な再生成・配信を確認してから例を.github/workflowsへ移す。公開後検査が失敗したら自動で戻らないため、公開を止め直前正常版に復帰。必要時のみ事前記録したrecのDNS・経路に戻しTLSと旧配信の内容を確認する。予約側には変更不要。
-- 他社へはout一式を配信し、拡張子なしURLと404、キャッシュ及びレビュー再生成を別途維持。共通資料をビルド時に取得しない。
+- Workers Cron が毎日04:19 JSTに公開APIのみを読み、rec専用Durable Objectに表示用3件以下と件数のみを保存。初回は取得時にも初期化。前日と同一なら鮮度のみ更新。レビューを配信成果物やGitに埋め込まない。クライアントは同一オリジン /api/reviews を一度取得し表示。JS無効・長期障害時も一覧リンクを維持。Vercelは従来の24h ISR。
+- 入力不正・空・通信エラーは直前の正常版を維持。48時間で表示停止。削除・非公開・修正は次の正常取得で差し替え。全削除の疑い・緊急非公開は即時に公開元とキャッシュを照合し、必要時は対象APIを一時503にしてリンクのみにする。旧版に顧客本文を戻さない。
+- /api/reviews/health は26時間超過または失敗で503。05:41 JSTにActionsがチェック。GitHubの失敗通知を担当者が購読し、失敗時は公開API・Cron・Worker版とREVIEWSを確認。再実行は対象WorkerのCron時刻を一時追加して成功確認後に元へ戻す。Actions再実行は状態確認のみ。
+- 検証は node delivery/drill.mjs <Wrangler JS> で検証用だけをA→B→A。本番は承認済みmainで検査後、wrangler deploy -c delivery/production.jsonc。専用Route rec.united-studio.com/* は管理画面で維持。公開後 node delivery/integrity.mjs production --live とhealth、予約・LINE・404を確認。不具合は直前正常版に復帰。初回は旧配信TLS・ページ確認後、recのCNAMEを元のDNS only・1時間に戻す。伝播中は新旧を維持。他社移行時はout、_headers相当、旧URL応答と公開レビューAPI・日次更新を移植。
