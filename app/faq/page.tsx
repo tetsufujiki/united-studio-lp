@@ -7,22 +7,19 @@ import Image from 'next/image';
 import { FooterSection } from '@/components/footer-section';
 import { faqSections } from '@/lib/faq-data';
 
-const LINE_URL = 'https://page.line.me/568repew';
+const FILES_URL = 'https://reserve.united-studio.com/account/files';
 
-/** Replace [[LINE]] placeholder with an <a> tag; return plain text otherwise */
 function renderAnswer(answer: string) {
-  if (!answer.includes('[[LINE]]')) return answer;
-  const parts = answer.split('[[LINE]]');
+  if (!answer.includes('[[マイページ]]')) return answer;
+  const parts = answer.split('[[マイページ]]');
   return (
     <>
       {parts[0]}
       <a
-        href={LINE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={FILES_URL}
         className="font-semibold text-usi-text underline underline-offset-2 hover:text-usi-accent"
       >
-        LINE
+        マイページ
       </a>
       {parts[1]}
     </>
