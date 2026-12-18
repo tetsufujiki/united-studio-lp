@@ -504,7 +504,7 @@ export default function GuidePage() {
             予約変更・キャンセル
           </h2>
 
-          <div className="mt-8 max-w-3xl border-l-2 border-usi-accent pl-5 md:pl-6">
+          <div className="mt-8 max-w-3xl border-l-2 border-usi-accent pl-5 text-usi-text md:pl-6">
             <CancellationAnswer />
           </div>
         </div>

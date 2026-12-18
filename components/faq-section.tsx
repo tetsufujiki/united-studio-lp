@@ -26,7 +26,7 @@ const faqs = [
 ];
 
 export function FAQSection({ newTone = false }: { newTone?: boolean } = {}) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section className={`relative ${newTone ? 'bg-[#eff0f0] py-20 md:py-24' : 'bg-usi-sand-soft py-24 md:py-32'}`}>
@@ -76,6 +76,7 @@ export function FAQSection({ newTone = false }: { newTone?: boolean } = {}) {
 
               {/* Answer */}
               <div
+                inert={openIndex !== index}
                 className={`overflow-hidden transition-all duration-300 ${
                   openIndex === index ? 'max-h-none' : 'max-h-0'
                 }`}
