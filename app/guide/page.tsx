@@ -189,8 +189,13 @@ export default function GuidePage() {
               {
                 icon: CalendarDays,
                 label: '予約変更・キャンセル',
-                value: '変更は2日前まで・キャンセルは開始時刻の直前まで',
-                note: '返金条件はキャンセルポリシーをご確認ください。',
+                value: (<><span className="inline-block">変更は2日前まで</span><span className="hidden md:inline">・</span><span className="block md:inline-block">キャンセルは開始時刻の直前まで</span></>),
+                note: (
+                  <>
+                    <span className="block text-pretty">前日・当日のキャンセルがあった場合、次回のご予約に際して、事前のお支払いをお願いすることがあります。</span>
+                    <span className="mt-1 block text-pretty">詳しくは<a href="https://reserve.united-studio.com/cancellation-policy" className="font-semibold text-usi-text underline underline-offset-4">キャンセルポリシー</a>をご確認ください。</span>
+                  </>
+                ),
               },
             ].map((item) => (
               <div

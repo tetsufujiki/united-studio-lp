@@ -103,7 +103,7 @@ export const faqSections: FAQSection[] = [
       {
         question: '予約の変更・キャンセルはできますか？',
         cancellation: true,
-        answer: 'マイページから以下の期限までお手続きいただけます。予約変更はご利用日の2日前まで、キャンセルはご予約開始時刻の直前までです。前日・当日のキャンセルには、別途定めるキャンセルポリシーが適用されます。',
+        answer: 'マイページから以下の期限までお手続きいただけます。予約変更はご利用日の2日前まで、キャンセルはご予約開始時刻の直前までです。前日・当日のキャンセルにより、次回のご予約から事前のお支払いをお願いする場合があります。',
         link: {
           label: 'キャンセルポリシーを見る →',
           href: 'https://reserve.united-studio.com/cancellation-policy',
