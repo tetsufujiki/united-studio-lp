@@ -33,6 +33,10 @@ export function CtaSection() {
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted">
                 平日・17時前開始の場合
               </p>
+              <p className="mt-1 text-sm text-usi-text">
+                <span className="inline-block">初回LINEクーポン適用で</span>{" "}
+                <strong className="inline-block text-base tabular-nums text-usi-booking sm:text-lg">¥12,000〜</strong>
+              </p>
             </div>
 
             <div className="min-w-0 border-t border-usi-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
