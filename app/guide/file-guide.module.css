@@ -1,0 +1,26 @@
+.guide { margin-top: 3rem; color: var(--usi-text); }
+.guide p { font-size: .9375rem; line-height: 1.85; color: var(--usi-text-muted); text-wrap: pretty; }
+.group { --tone: #276e5e; border-top: 1px solid #292c3028; scroll-margin-top: 106px; }
+.group:last-of-type { --tone: #285e8b; border-bottom: 1px solid #292c3028; }
+.group button { display:flex; width:100%; align-items:center; gap:12px; min-height:70px; padding:16px 0; font-size:clamp(15px,2vw,18px); font-weight:700; cursor:pointer; text-align:left; }
+.group small { font:600 12px monospace; letter-spacing:.1em; color:var(--tone); }
+.group button svg { margin-left:auto; flex-shrink:0; color:var(--tone); }
+.group button[aria-expanded=true] svg path:last-child { display:none; }
+.group ol { display:grid; gap:28px 20px; grid-template-columns:repeat(3,minmax(0,1fr)); padding-top:14px; }
+.group figure { display:grid; place-items:center; aspect-ratio:1.55; padding:16px 11px 20px; background:white; border:1px solid #dedfdc; border-radius:16px; }
+.ring { position:absolute; border:2px solid var(--tone); border-radius:13px; color:var(--tone); box-shadow:0 0 0 1px white; }
+.finger { position:absolute; width:22px; bottom:-17px; right:10%; transform:rotate(-21deg); }
+.guide .note { margin:20px 0 28px; border-left:2px solid var(--tone); padding-left:12px; font-size:14px; }
+.note strong { color:var(--tone); }
+.link { display:inline-flex; justify-content:center; align-items:center; gap:18px; min-height:48px; padding:0 22px; margin-top:24px; font-size:15px; font-weight:700; border-radius:999px; color:#204f75; border:1px solid #345d81; }
+.link:hover { background:#204f75; color:white; }
+@media(max-width:950px){
+  .group ol { grid-template-columns:1fr; }
+  .group li { width:100%; max-width:408px; margin:auto; }
+  .group figure { aspect-ratio:auto; min-height:120px; }
+  .link {width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .group ol { animation: showFiles .2s ease-out; }
+  @keyframes showFiles { from { opacity:0; transform:translateY(4px); } }
+}
