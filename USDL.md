@@ -10,6 +10,8 @@
 - fd8b132のヘッダー・予約CTA・フッターの関係を維持。components/mobile-nav-menu.tsx、cta-section.tsx、location-section.tsx、footer-section.tsx 参照。スマホで #access-heading に飛んだ際の電話と地図、押下領域を確認。
 
 ## 変更履歴
+
+- 公開待ち｜利用ガイド03：ReserveのUIを切り出すB案を採用。送付は緑、受取は青。囲み線のみ／指先付きは最終確認待ち。公開実績には含めない。[更新条件と再生成](design/file-guide/MAINTENANCE.md)
 2026-12-18 JST｜[基準実装 1b2c26b](https://github.com/tetsufujiki/united-studio-lp/tree/1b2c26bf62c284a29f48b8dafdd7f26043f5d11b)。GitHub Production 8656026900 success、[公開トップ](https://rec.united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 
 [CSS](app/globals.css)・[書体](app/layout.tsx)・[構成](app/page.tsx)が値の確認先。重要な改定は日付／対象・理由／値と例外／実装SHA／検証／公開確認日・未反映事項を追記。軽微な修正はコミット履歴で足りる。

@@ -1,5 +1,6 @@
 'use client';
 import { CancellationAnswer } from "@/components/cancellation-answer"
+import { FileGuide } from "./file-guide"
 
 
 import { MapPin, Train, Bus, ParkingCircle, ExternalLink, ArrowRight, Check, Mic, Headphones, Wallet, SlidersHorizontal, Download, Smile, CalendarDays } from "lucide-react";
@@ -268,6 +269,7 @@ export default function GuidePage() {
               </div>
             ))}
           </div>
+          <FileGuide />
         </div>
       </section>
 
