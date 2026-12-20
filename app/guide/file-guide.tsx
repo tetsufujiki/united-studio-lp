@@ -45,8 +45,22 @@ export function FileGuide() {
   }, [])
   useEffect(() => {
     if (!open || location.hash !== "#" + open) return
-    const frame = requestAnimationFrame(() => document.getElementById(open)?.scrollIntoView({behavior:"instant"}))
-    return () => cancelAnimationFrame(frame)
+    // Align after history restoration and the previous panel's collapse.
+    let frame: number
+    function align() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (location.hash === "#" + open) document.getElementById(open)?.scrollIntoView({ behavior: "instant" })
+        })
+      })
+    }
+    align()
+    window.addEventListener("pageshow", align)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("pageshow", align)
+    }
   }, [open])
   return (
     <section className={styles.guide} aria-labelledby="file-guide">
