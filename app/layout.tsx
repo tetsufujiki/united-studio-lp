@@ -5,7 +5,6 @@ import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import { StickyHeader } from '@/components/sticky-header'
 import { StickyCTABar } from '@/components/sticky-cta-bar'
-import { ScrollToTopButton } from '@/components/scroll-to-top-button'
 import { LazyCinematicBackground } from '@/components/lazy-cinematic-background'
 import { SchemaOrg } from '@/components/schema-org'
 import './globals.css'
@@ -119,7 +118,6 @@ export default function RootLayout({
   <LazyCinematicBackground />
   <div className="relative z-10">{children}</div>
   <StickyCTABar />
-  <ScrollToTopButton />
   {process.env.NODE_ENV === 'production' && process.env.USI_STATIC !== '1' && <Analytics />}
       </body>
     </html>
