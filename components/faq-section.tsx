@@ -1,27 +1,30 @@
 'use client';
-import { CancellationAnswer } from "@/components/cancellation-answer"
-
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
 const faqs = [
-  { question: "予約の変更・キャンセルはできますか？", answer: <CancellationAnswer /> },
+  {
+    question: '初めてのレコーディングでも大丈夫ですか？',
+    answer: 'もちろん大丈夫です。エンジニアが録音の進め方をご説明し、仕上げまでサポートします。',
+  },
+  {
+    question: 'ボーカル録音だけでも利用できますか？',
+    answer: 'はい。歌ってみたやカバー曲、オリジナル楽曲の歌入れなど、ボーカルのみの録音も承ります。',
+  },
+  {
+    question: 'ミックス・マスタリングは別料金ですか？',
+    answer: 'いいえ。ミックス・マスタリングはスタジオ利用料金に含まれます。',
+  },
+  {
+    question: '2時間でどこまで完成しますか？',
+    answer: '通常のボーカル収録では、録音から編集・ミックス・マスタリングまで進め、その日のうちに完成音源をお渡しします。人数や制作内容によっては、追加時間や別日での収録をご相談することがあります。',
+  },
   {
     question: '用意するものはありますか？',
     answer:
       <>伴奏音源（カラオケ）は、ご予約確定後に<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>からお送りいただくとスムーズです。当日のUSBメモリでの持ち込みも可能です。喉を潤すお水もあると安心です。</>,
-  },
-  {
-    question: '初めてですが大丈夫ですか？',
-    answer:
-      'もちろん大丈夫です。ボーカルのみの録音でもご利用いただけます。経験にかかわらず、エンジニアが録音の進行から仕上げまでサポートします。',
-  },
-  {
-    question: 'ミックスは別料金ですか？',
-    answer:
-      'いいえ。ミックス・マスタリングは利用料金に含まれます。通常のボーカル収録では、2時間で当日完成まで進めます。複雑な制作などの例外は詳しいFAQでご案内しています。',
   },
 ];
 
