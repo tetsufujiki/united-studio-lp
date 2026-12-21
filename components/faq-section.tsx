@@ -3,7 +3,7 @@ import { CancellationAnswer } from "@/components/cancellation-answer"
 
 
 import { useState } from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
 const faqs = [
@@ -107,7 +107,6 @@ export function FAQSection({ newTone = false }: { newTone?: boolean } = {}) {
             className="group inline-flex items-center gap-2.5 border border-usi-text/25 px-6 py-3 text-sm font-semibold text-usi-text transition-colors duration-200 hover:border-usi-text hover:bg-usi-text hover:text-usi-sand-soft"
           >
             もっと詳しいFAQを見る
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
 
           <a

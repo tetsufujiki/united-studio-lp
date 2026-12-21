@@ -3,7 +3,7 @@ import { CancellationAnswer } from "@/components/cancellation-answer"
 import { FileGuide } from "./file-guide"
 
 
-import { MapPin, Train, Bus, ParkingCircle, ExternalLink, ArrowRight, Check, Mic, Headphones, Wallet, SlidersHorizontal, Download, Smile, CalendarDays } from "lucide-react";
+import { MapPin, Train, Bus, ParkingCircle, ExternalLink, Check, Mic, Headphones, Wallet, SlidersHorizontal, Download, Smile, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { FooterSection } from "@/components/footer-section";
@@ -117,7 +117,6 @@ export default function GuidePage() {
                   className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 text-sm font-semibold leading-relaxed text-usi-text underline underline-offset-4 transition-colors duration-200 hover:text-usi-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent lg:min-h-[4.5rem] lg:items-start"
                 >
                   <span>声優・歌唱オーディションの録音について</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
               <div className="flex min-w-0 flex-col rounded-sm border border-usi-hairline bg-white/40 p-6 md:p-8">
@@ -135,7 +134,6 @@ export default function GuidePage() {
                   className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 text-sm font-semibold leading-relaxed text-usi-text underline underline-offset-4 transition-colors duration-200 hover:text-usi-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent lg:min-h-[4.5rem] lg:items-start"
                 >
                   <span>歌ってみた録音の流れを見る</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
               <div className="flex min-w-0 flex-col rounded-sm border border-usi-hairline bg-usi-sand-soft p-6 md:p-8">
@@ -154,7 +152,6 @@ export default function GuidePage() {
                   className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 text-sm font-semibold leading-relaxed text-usi-text underline underline-offset-4 transition-colors duration-200 hover:text-usi-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent lg:min-h-[4.5rem] lg:items-start"
                 >
                   <span>ボーカルのみのレコーディングについて詳しく見る</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
@@ -304,7 +301,6 @@ export default function GuidePage() {
                 className="group inline-flex items-center gap-2.5 border border-usi-text/25 px-7 py-3.5 text-sm font-semibold text-usi-text transition-colors duration-200 hover:border-usi-text hover:bg-usi-text hover:text-usi-sand-soft md:text-base"
               >
                 よくある質問を見る
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -368,7 +364,6 @@ export default function GuidePage() {
                     className="group inline-flex min-h-11 items-center gap-2 text-usi-accent underline underline-offset-4 transition-colors hover:text-usi-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent"
                   >
                     予約ページ
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                   </a>
                   でご確認ください。
                 </p>
@@ -660,7 +655,6 @@ export default function GuidePage() {
               className="group inline-flex h-12 items-center justify-center gap-2.5 bg-usi-accent px-8 text-sm font-semibold text-white transition-colors duration-200 hover:bg-usi-accent-strong md:h-[52px] md:text-base"
             >
               空き状況を確認する
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="https://page.line.me/568repew"

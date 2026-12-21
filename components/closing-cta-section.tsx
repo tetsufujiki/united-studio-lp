@@ -57,7 +57,7 @@ export function ClosingCTASection() {
             rel="noopener noreferrer"
             className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-usi-booking px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream sm:text-base"
           >
-            空き状況・料金確認・予約 <span aria-hidden="true">→</span>
+            空き状況・料金確認・予約
           </a>
           <a
             href="https://page.line.me/568repew"

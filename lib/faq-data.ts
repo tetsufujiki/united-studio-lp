@@ -60,13 +60,13 @@ export const faqSections: FAQSection[] = [
       {
         question: 'ボーカル録音だけでも利用できますか？',
         supportingLink: {
-          label: 'ボーカルのみのレコーディングについて詳しく見る →',
+          label: 'ボーカルのみのレコーディングについて詳しく見る',
           href: 'https://studio.united-studio.com/vocal-recording',
         },
         answer: 'はい、ボーカル録音だけでもご利用いただけます。\n\nお客様の9割以上が、ボーカル録音・歌ってみた・カバー曲などの歌録りです。安心してお任せください。',
         followUpAnswer: '声優・歌唱オーディション提出用の録音や、ボイスサンプル、ナレーション収録については、専用ページのFAQでも詳しくご案内しています。',
         link: {
-          label: '声優・歌唱オーディション録音について詳しく見る →',
+          label: '声優・歌唱オーディション録音について詳しく見る',
           href: 'https://studio.united-studio.com/audition-recording',
           newTab: false,
           separateLine: true,
@@ -105,7 +105,7 @@ export const faqSections: FAQSection[] = [
         cancellation: true,
         answer: 'マイページから以下の期限までお手続きいただけます。予約変更はご利用日の2日前まで、キャンセルはご予約開始時刻の直前までです。前日・当日のキャンセルにより、次回のご予約から事前のお支払いをお願いする場合があります。',
         link: {
-          label: 'キャンセルポリシーを見る →',
+          label: 'キャンセルポリシーを見る',
           href: 'https://reserve.united-studio.com/cancellation-policy',
           newTab: false,
           separateLine: true,

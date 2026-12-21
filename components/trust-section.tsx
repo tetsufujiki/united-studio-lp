@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export function TrustSection() {
   return (
@@ -36,7 +35,7 @@ export function TrustSection() {
           <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-usi-hairline pt-4">
             <p className="text-sm text-usi-text-muted">初心者歓迎・完全予約制。プロ品質を、想像より身近に。</p>
             <Link href="/guide" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-usi-accent-strong">
-              初めての方へ・ご利用ガイド <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              初めての方へ・ご利用ガイド
             </Link>
           </div>
         </div>

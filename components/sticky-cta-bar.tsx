@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 
 export function StickyCTABar() {
   const isHome = usePathname() === "/";
@@ -63,7 +62,6 @@ export function StickyCTABar() {
               className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-md bg-usi-booking px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-usi-cream sm:w-auto"
             >
               空き状況・料金を見る
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </a>
           </div>
         </div>

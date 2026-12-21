@@ -267,7 +267,6 @@ export default function FAQPage() {
               className="group inline-flex h-12 items-center justify-center gap-2.5 bg-usi-accent px-8 text-sm font-semibold text-white transition-colors duration-200 hover:bg-usi-accent-strong md:h-[52px] md:text-base"
             >
               空き状況を確認する
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="https://page.line.me/568repew"
@@ -309,7 +308,6 @@ export default function FAQPage() {
             className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-usi-cream-muted transition-colors duration-200 hover:text-usi-cream"
           >
             <span>トップページへ</span>
-            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
           </Link>
         </nav>
         <p className="mx-auto mt-5 max-w-6xl border-t pt-5 text-center text-xs leading-relaxed text-usi-cream-muted md:text-sm" style={{ borderColor: 'rgba(244, 239, 230, 0.14)' }}>
