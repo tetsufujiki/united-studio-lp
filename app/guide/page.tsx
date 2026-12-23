@@ -182,7 +182,7 @@ export default function GuidePage() {
             {[
               { icon: Wallet, label: '料金', value: '2時間 14,000円〜（日時・開始時刻により異なります）' },
               { icon: SlidersHorizontal, label: 'サービス', value: 'ミックス・マスタリング込み' },
-              { icon: Download, label: '受取', value: '通常のボーカル収録は当日完成' },
+              { icon: Download, label: '受取', value: '通常のボーカル収録は当日完成を目指します' },
               { icon: Smile, label: '対象', value: '初心者歓迎' },
               {
                 icon: CalendarDays,
@@ -248,7 +248,7 @@ export default function GuidePage() {
               { step: '01', title: 'ご予約', description: '空き状況・利用時間・料金を確認して、オンラインでお申し込み。スタジオの承認後に予約が確定します。' },
               { step: '02', title: 'ご準備・ご来店', description: <>ご予約確定後に<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>から伴奏音源や歌詞をお送りいただくと、当日の収録がスムーズです。USBメモリでお持ちいただくこともできます。ご予約時間までにお越しください。</> },
               { step: '03', title: 'レコーディング', description: 'エンジニアが進行をサポート。声の表情を活かすテイクを選び、必要な編集・ピッチ修正を行います。' },
-              { step: '04', title: '仕上げ・お受け取り', description: <>同じエンジニアが用途に合わせてミックス・マスタリングまで担当。通常のボーカル収録は2時間で当日完成を目指します。複雑な制作では追加セッションをご相談します。<br />納品のお知らせが届いたら、<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>から音源や動画をダウンロードしてください。保存期間は原則30日間です。</> },
+              { step: '04', title: '仕上げ・お受け取り', description: <>同じエンジニアが用途に合わせてミックス・マスタリングと書き出しまで担当。ボーカルのみなども必要な場合は、できるだけ収録開始時にお知らせください。通常のボーカル収録は2時間で当日完成を目指します。複雑な制作では追加セッションをご相談します。<br />納品のお知らせが届いたら、<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>から音源や動画をダウンロードしてください。保存期間は原則30日間です。</> },
             ].map((item) => (
               <div
                 key={item.step}
@@ -390,7 +390,7 @@ export default function GuidePage() {
                 ))}
               </ul>
               <p className="mt-5 border-t border-usi-hairline-dark pt-6 text-base leading-relaxed text-usi-cream-muted">
-                そのほかのご要望にも可能な限り対応しておりますので、お気軽にご相談ください。
+                録音・編集・ミックス・マスタリング・データの書き出しはご予約時間内の料金に含まれます。ご利用終了後に新たにご依頼いただく作業は<a className="underline underline-offset-4" href="https://reserve.united-studio.com/terms#article-8">別料金</a>です。ご希望の仕上がりや時間配分はお気軽にご相談ください。
               </p>
             </div>
           </div>
