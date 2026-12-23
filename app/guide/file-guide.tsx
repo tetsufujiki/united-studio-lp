@@ -26,7 +26,7 @@ const guides = [
       { title: "再生して確認", alt: "音源の場合はプレーヤー左側の三角が再生ボタン", height: 100, box: [2,51,17,48],
         text: "再生ボタンから、対応する形式の音源や動画を確認できます。" },
       { title: "ダウンロードして保存", alt: "ファイル名の右端にある下向き矢印のボタン", height: 70, box: [80,10,17,80],
-        text: <>ファイル名の右側にある<ArrowDownToLine aria-hidden className="inline-block size-4 text-[#304f71]" />ダウンロードボタンから、ご自身の端末に保存してください。</> },
+        text: <>ファイル名の右側にある<ArrowDownToLine aria-hidden className="inline-block size-4 text-[#304f71]" />ダウンロードボタンから、ご自身の端末に保存してください。<br />複数のファイルは「すべてダウンロード」でまとめて保存できます。必要なものだけ保存するときは「選択する」を押してください。</> },
     ],
     note: <>保存期間は原則<strong>30日間</strong>です。表示された期限までにダウンロードしてください。</>,
   },
