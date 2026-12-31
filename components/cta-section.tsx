@@ -97,19 +97,23 @@ export function CtaSection() {
 
             <div className="flex min-w-0 flex-col justify-center border-t border-usi-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <p className="text-base font-semibold leading-relaxed text-usi-text md:text-lg">
-                詳しい料金・空き状況は、<br className="hidden sm:block" />
-                予約ページでご確認ください。
+                ご希望の日付を選ぶと、<br className="hidden sm:block" />
+                開始時間ごとの料金を確認できます。
               </p>
               <a
-                href="https://reserve.united-studio.com/"
+                href="https://reserve.united-studio.com/book?plan=9d4360eb-70d2-490c-82ec-970da927c1e3"
                 data-inline-booking
                 className="group mt-5 inline-flex min-h-14 w-full lg:w-fit items-center justify-center rounded-md bg-usi-booking px-5 py-4 text-sm font-semibold leading-relaxed text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-accent-strong md:text-base"
               >
-                詳しい料金・空き状況を見る
+                2時間の空き状況を見る
               </a>
-              <p className="mt-3 text-xs leading-relaxed text-usi-text-muted">
-                3時間以上のコースも、予約ページから。
-              </p>
+              <a
+                data-inline-booking
+                href="https://reserve.united-studio.com/"
+                className="mt-1 inline-flex min-h-11 items-center justify-center rounded-md text-sm font-medium text-usi-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-usi-accent-strong lg:self-start"
+              >
+                3時間以上・全コースの料金を見る
+              </a>
             </div>
           </div>
         </div>

@@ -48,10 +48,13 @@ test('keeps the four two-hour rates and start-time conditions explicit', () => {
   assert.match(text, /平日・17時前開始の場合/)
 })
 
-test('keeps a prominent normal booking link and omits superseded labels and transition notes', () => {
-  assert.match(html, /<a href="https:\/\/reserve.united-studio.com\/"/)
-  assert.match(text, /詳しい料金・空き状況を見る/)
-  assert.match(text, /3時間以上のコース/)
+test('opens the two-hour calendar first and keeps the complete course list available', () => {
+  const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+  assert.deepEqual(links.map(([, href, label]) => [href, label.trim()]), [
+    ['https://reserve.united-studio.com/book?plan=9d4360eb-70d2-490c-82ec-970da927c1e3', '2時間の空き状況を見る'],
+    ['https://reserve.united-studio.com/', '3時間以上・全コースの料金を見る'],
+  ])
+  assert.equal((html.match(/data-inline-booking/g) || []).length, 2)
   for (const old of ['ALL-INCLUSIVE', 'Pro Standard', 'Duration', '2026年11月1日', '2026年10月31日']) {
     assert(!text.includes(old))
   }
