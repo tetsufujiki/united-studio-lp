@@ -10,20 +10,20 @@ export function HeroSection() {
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(13,15,20,0.92) 0%, rgba(13,15,20,0.55) 40%, rgba(13,15,20,0.35) 70%, rgba(13,15,20,0.45) 100%)" }} />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[85svh] max-w-6xl flex-col justify-end px-6 pb-20 pt-36 md:min-h-[90svh] md:justify-center md:px-12 md:pb-24 md:pt-32 lg:px-16">
+      <div className="relative z-10 mx-auto flex min-h-[85svh] max-w-6xl flex-col justify-end px-6 pb-20 pt-36 max-[360px]:px-4 max-[360px]:pb-10 max-[360px]:pt-20 md:min-h-[90svh] md:justify-center md:px-12 md:pb-24 md:pt-32 lg:px-16">
         <div className="max-w-3xl">
           <p className="text-xs leading-relaxed tracking-wide text-usi-cream/75 sm:text-sm">
             秘密基地のようなスタジオへ
           </p>
-          <h1 className="mt-6 text-balance text-[clamp(1.8rem,5.2vw,3.5rem)] font-bold leading-[1.3] tracking-tight text-usi-cream md:mt-8">
+          <h1 className="mt-6 text-balance text-[clamp(1.8rem,5.2vw,3.5rem)] font-bold leading-[1.3] tracking-tight text-usi-cream max-[360px]:mt-4 max-[360px]:text-[1.55rem] md:mt-8">
             録るだけで終わらない。<br />
             完成まで、その日に。
           </h1>
-          <p className="mt-6 max-w-xl text-pretty text-sm leading-relaxed text-usi-cream/85 md:text-base">
+          <p className="mt-6 max-w-xl max-[360px]:mt-4 text-pretty text-sm leading-relaxed text-usi-cream/85 md:text-base">
             東京都板橋区の、エンジニア付きレコーディングスタジオです。<br />
             ボーカルのみの録音にも対応し、ミックス・マスタリングまで一人のエンジニアが担当します。
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10">
+          <div className="mt-9 flex flex-col gap-3 max-[360px]:mt-5 sm:flex-row sm:items-center md:mt-10">
             <a data-booking-position="hero" href="https://reserve.united-studio.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-usi-booking px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream md:min-h-[52px] md:text-base">
               空き状況・料金確認・予約
             </a>
