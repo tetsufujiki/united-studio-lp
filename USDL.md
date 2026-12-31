@@ -15,3 +15,7 @@
 2026-12-18 JST｜[基準実装 1b2c26b](https://github.com/tetsufujiki/united-studio-lp/tree/1b2c26bf62c284a29f48b8dafdd7f26043f5d11b)。GitHub Production 8656026900 success、[公開トップ](https://rec.united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 
 [CSS](app/globals.css)・[書体](app/layout.tsx)・[構成](app/page.tsx)が値の確認先。重要な改定は日付／対象・理由／値と例外／実装SHA／検証／公開確認日・未反映事項を追記。軽微な修正はコミット履歴で足りる。
+
+### スマホの予約入口（採用・公開確認待ち）
+
+2026-12-31 JST｜実装 595c059b0a3e225ffc7c129215fe978b5cb45ef8。料金比較後の選び直しを減らすため、[料金欄](components/cta-section.tsx)の主ボタンは2時間のカレンダーへ直結し、直下に全コースのリンクを残す。[冒頭](components/hero-section.tsx)は幅360px未満で左右16px、上下80px・40px、見出し1.55remとし、最初の画面に予約ボタンが収まるようにした。既存の写真、色、予約・LINEの順序を継承。検証用静的版を320・360・375・390・1440pxで確認。320×568pxで予約ボタン全体を表示。公開日は確認後に記録する。
