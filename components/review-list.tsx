@@ -10,7 +10,7 @@ const RESERVE_REVIEWS_URL =
     : 'https://reserve.united-studio.com/reviews'
 
 
-type Snapshot = { reviews: Omit<Review,'id'>[], total_count: number }
+type Snapshot = { reviews: Omit<Review,'id'>[], total_count: number, average_rating?: number }
 export function ReviewList({ initial }: { initial: Snapshot | null }) {
   const [live, setLive] = useState(initial)
   useEffect(() => {
@@ -27,6 +27,9 @@ export function ReviewList({ initial }: { initial: Snapshot | null }) {
   const {reviews, total_count} = live ?? {reviews: [], total_count: 0}
   // Use live total if available; fall back to a conservative display value.
   const displayCount = total_count > 0 ? total_count : null
+  const average = live?.average_rating
+  const rating = displayCount && typeof average === 'number' && average >= 1 && average <= 5
+    ? average.toFixed(1) : null
 
   return (
     <section className="relative bg-usi-sand-soft">
@@ -47,14 +50,23 @@ export function ReviewList({ initial }: { initial: Snapshot | null }) {
             </h2>
 
             {/* Review-count anchor */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} className="h-4 w-4 text-usi-accent-strong" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.175 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.293 9.384c-.783-.57-.38-1.81.588-1.81h4.161a1 1 0 00.951-.69l1.286-3.957z" />
-                  </svg>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {rating && (
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-0.5" aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map(i => (
+                      <span key={i} className="relative text-lg leading-none text-usi-hairline">
+                        ★
+                        <span className="absolute inset-y-0 left-0 overflow-hidden text-usi-accent-strong"
+                          style={{ width: Math.min(1, Math.max(0, Number(rating) - i)) * 100 + '%' }}>★</span>
+                      </span>
+                    ))}
+                  </div>
+                  <span className="font-semibold tabular-nums text-usi-text">
+                    <span className="sr-only">5点満点中、平均</span>{rating}
+                  </span>
+                </div>
+              )}
               <p className="flex items-baseline gap-1.5 text-usi-text">
                 {displayCount !== null && (
                   <span className="text-3xl font-bold tracking-tight md:text-4xl">

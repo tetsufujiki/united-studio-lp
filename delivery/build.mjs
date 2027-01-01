@@ -3,14 +3,28 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
+import { pricingEdition, twoHourPricing } from '../lib/rec-pricing.mjs'
 const stage=process.env.USI_STAGE
+const edition = (stage === 'validation' && process.env.USI_PRICE_PREVIEW) || pricingEdition()
+const pricing = twoHourPricing(edition)
 assert(['production','validation'].includes(stage))
 assert(!process.env.NEXT_PUBLIC_RESERVE_URL || process.env.NEXT_PUBLIC_RESERVE_URL==='https://reserve.united-studio.com')
 if(!process.argv.includes('--verify-existing'))execFileSync('pnpm',['build'],{stdio:'inherit',env:{...process.env,NEXT_TELEMETRY_DISABLED:'1',USI_STATIC:'1'}})
 const paths=new Set()
 for(const slug of ['index','guide','faq']){
  const html=readFileSync('out/'+slug+'.html','utf8')
- assert(!/blob\.vercel-storage|cms\.united-studio|\/_next\/image|2027年2月|料金改定/.test(html))
+ assert(!/blob\.vercel-storage|cms\.united-studio|\/_next\/image/.test(html))
+ if (slug !== 'faq') {
+   assert(html.includes(pricing.caption), 'Wrong rate table for this build date')
+   assert(!pricing.notice || html.includes(pricing.notice), 'Missing rate notice')
+   for (const row of pricing.rows) {
+     assert([row.start, row.weekday, row.weekend].every(value => html.includes(value)))
+   }
+ }
+ if (edition === 'january' || slug === 'faq') {
+   assert(!/2027年2月|料金改定|¥15,000|¥19,000/.test(html), 'Unreleased pricing')
+ }
+ if (edition === 'february') assert(!/1月31日ご利用分まで|平日・17時前開始の場合/.test(html))
  const canonical='https://rec.united-studio.com'+(slug==='index'?'':'/'+slug)
  assert(html.includes('rel="canonical" href="'+canonical+'"')&&html.includes('property="og:'))
  assert(readFileSync('out/sitemap.xml','utf8').includes('<loc>'+canonical+'</loc>'))

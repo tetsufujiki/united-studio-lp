@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
   { label: "トップ", href: "/" },
+  { label: "料金・サービス", href: "/#all-inclusive-heading" },
   { label: "スタジオガイド", href: "/guide" },
   { label: "よくある質問", href: "/faq" },
 ] as const;

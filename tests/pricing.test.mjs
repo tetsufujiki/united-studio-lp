@@ -6,14 +6,18 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { pricingEdition } from '../lib/rec-pricing.mjs'
 
 const url = new URL('../components/cta-section.tsx', import.meta.url)
-const exports = {}
-vm.runInNewContext(ts.transpileModule(readFileSync(url, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
-}).outputText, { exports, require: createRequire(url) })
+function renderEdition(edition) {
+  const exports = {}
+  vm.runInNewContext(ts.transpileModule(readFileSync(url, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText, { exports, require: createRequire(url), process: { env: { REC_PRICE_EDITION: edition } } })
+  return { exports, html: renderToStaticMarkup(React.createElement(exports.CtaSection)) }
+}
 
-const html = renderToStaticMarkup(React.createElement(exports.CtaSection))
+const { exports, html } = renderEdition('january')
 const text = html.replace(/<[^>]*>/g, '')
 
 test('fixes the current booking and FAQ tones without changing the booking link', () => {
@@ -24,6 +28,26 @@ test('fixes the current booking and FAQ tones without changing the booking link'
   assert.match(page, /<CtaSection \/>/)
   assert.match(page, /<OnlineBookingSection newTone \/>/)
   assert.match(page, /<FAQSection newTone \/>/)
+})
+
+test('build editions change at midnight in Japan', () => {
+  for (const [time, edition] of [
+    ['2027-01-09T14:59:59Z', 'january'], ['2027-01-09T15:00:00Z', 'announcement'],
+    ['2027-01-31T14:59:59Z', 'announcement'], ['2027-01-31T15:00:00Z', 'february'],
+  ]) assert.equal(pricingEdition(new Date(time)), edition)
+})
+
+test('keeps announcements separate from the effective two-hour table', () => {
+  assert.match(text, /1月31日ご利用分まで/)
+  assert.doesNotMatch(text, /15,000|19,000/)
+  const content = edition => renderEdition(edition).html.replace(/<[^>]*>/g, '')
+  const notice = content('announcement')
+  assert.match(notice, /17時前¥14,000¥18,000/)
+  assert.match(notice, /2027年2月1日ご利用分.*16:00・16:30開始は平日15,000円、土日祝19,000円/)
+  const feb = content('february')
+  assert.match(feb, /平日・15:30までの開始の場合.*初回LINEクーポン適用で ¥12,000〜/)
+  assert.match(feb, /15:30まで¥14,000¥18,00016:00・16:30¥15,000¥19,00017:00以降¥16,000¥20,000/)
+  assert.doesNotMatch(feb, /1月31日|17時前/)
 })
 
 test('does not switch pricing at request time', () => {

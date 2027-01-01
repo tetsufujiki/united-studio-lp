@@ -8,6 +8,17 @@ const get=data=>async(url,opts)=>{
  assert.equal(opts.redirect,'manual')
  return Response.json(data)
 }
+test('preserves the public average rather than averaging three cards',async()=>{
+ const s={get:k=>s[k],put:o=>Object.assign(s,o)}
+ await refresh(s,get(input),100)
+ assert.equal(s.snapshot.average_rating,undefined)
+ await refresh(s,get({...input,average_rating:4.7}),200)
+ assert.equal(s.snapshot.average_rating,4.7)
+ for(const value of [0,5.1,'5',null]){
+   await assert.rejects(refresh(s,get({...input,average_rating:value}),300))
+   assert.equal(s.snapshot.average_rating,4.7)
+ }
+})
 test('only public display fields, no rewrite if unchanged, mirror withdrawal',async()=>{
  const s={get:k=>s[k],put:o=>Object.assign(s,o)}
  assert(await refresh(s,get(input),100))

@@ -1,5 +1,13 @@
+import { pricingEdition } from './lib/rec-pricing.mjs'
+
+const preview = process.env.USI_PRICE_PREVIEW
+if (preview && (process.env.USI_STAGE !== 'validation' || !['january', 'announcement', 'february'].includes(preview))) {
+  throw new Error('Pricing previews are limited to validation builds')
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { REC_PRICE_EDITION: preview || pricingEdition() },
   ...(process.env.USI_STATIC === '1' ? {output:'export'} : {}),
   typescript: {
     ignoreBuildErrors: true,

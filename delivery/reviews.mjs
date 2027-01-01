@@ -3,10 +3,11 @@ export const endpoint='https://reserve.united-studio.com/api/public/reviews?limi
 export const maxAge=48*3600000
 const check=ok=>{if(!ok)throw Error('Invalid public review snapshot')}
 export function selectPublic(data){
- const {reviews,total_count}=data
+ const {reviews,total_count,average_rating}=data
+ if(average_rating!==undefined)check(Number.isFinite(average_rating)&&average_rating>=1&&average_rating<=5)
  check(Number.isSafeInteger(total_count)&&total_count>0&&Array.isArray(reviews)&&reviews.length===Math.min(3,total_count))
  const seen=new Set()
- return {total_count,reviews:reviews.map(r=>{
+ return {total_count,...(average_rating===undefined?{}:{average_rating}),reviews:reviews.map(r=>{
   const {id,rating,comment,reviewer_name,created_at}=r
   check(typeof id==='string'&&id.length>0&&id.length<128&&!seen.has(id))
   seen.add(id)

@@ -1,5 +1,8 @@
-import { Check, Banknote, CreditCard, Smartphone, Sun, Moon } from "lucide-react";
+import { Check, Banknote, CreditCard, Smartphone, Sun, Moon, Sunset } from "lucide-react";
+import { twoHourPricing } from "../lib/rec-pricing.mjs";
+
 export function CtaSection() {
+  const pricing = twoHourPricing(process.env.REC_PRICE_EDITION);
   return (
     <section aria-labelledby="all-inclusive-heading" className="relative bg-[#26292d] py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
@@ -24,14 +27,14 @@ export function CtaSection() {
                 <Check aria-hidden="true" className="h-4 w-4 text-usi-accent" />
                 エンジニア付き
               </p>
-              <p className="mt-6 text-lg font-semibold text-usi-text">2時間の予約</p>
+              <p className="mt-6 text-lg font-semibold text-usi-text">2時間の予約（税込）</p>
               <p className="mt-3 flex flex-wrap items-baseline gap-x-1 font-bold leading-none tracking-tight text-usi-text">
                 <span className="text-3xl font-medium text-usi-accent md:text-4xl">¥</span>
                 <span className="text-[clamp(3.5rem,8vw,5rem)] tabular-nums">14,000</span>
                 <span className="ml-1 text-2xl font-medium">〜</span>
               </p>
               <p className="mt-4 text-sm leading-relaxed text-usi-text-muted">
-                平日・17時前開始の場合
+                {pricing.condition}{pricing.notice && <span className="inline-block">（1月31日ご利用分まで）</span>}
               </p>
               <p className="mt-1 text-sm text-usi-text">
                 <span className="inline-block">初回LINEクーポン適用で</span>{" "}
@@ -43,9 +46,9 @@ export function CtaSection() {
               <h3 className="text-base font-semibold text-usi-text md:text-lg">
                 この料金に、ここまで含まれます。
               </h3>
-              <ul className="mt-5 grid grid-cols-1 gap-x-5 gap-y-3 min-[375px]:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-3 min-[375px]:grid-cols-[auto_1fr] sm:grid-cols-2">
                 {['レコーディング', '編集', 'ピッチ・リズム修正', 'ミックス', 'マスタリング', '撮影'].map((item) => (
-                  <li key={item} className="flex min-w-0 items-center gap-2.5 text-sm font-medium leading-relaxed text-usi-text md:text-base">
+                  <li key={item} className="flex min-w-0 items-center gap-1.5 sm:gap-2.5 text-sm font-medium leading-relaxed text-usi-text md:text-base">
                     <Check className="h-4 w-4 shrink-0 text-usi-accent" strokeWidth={2} aria-hidden="true" />
                     {item}
                   </li>
@@ -57,49 +60,48 @@ export function CtaSection() {
             </div>
           </div>
 
-          <div className="grid gap-8 border-t border-usi-hairline px-5 py-7 sm:px-8 md:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-10">
+          <div className="grid gap-8 border-t border-usi-hairline px-3 py-7 min-[375px]:px-5 sm:px-8 md:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-10">
             <div className="min-w-0">
-              <table className="w-full table-fixed border-collapse text-left text-sm">
-                <caption className="mb-3 text-left text-xs font-medium leading-relaxed text-usi-text-muted">
-                  2時間料金 · ご予約の開始時刻が基準です
+              <table className="w-full table-fixed border-collapse text-left text-sm max-[375px]:text-[13px]">
+                <caption className="mb-3 text-pretty text-left text-xs font-medium leading-relaxed text-usi-text-muted">
+                  {pricing.caption}
                 </caption>
                 <thead>
                   <tr className="border-b border-usi-hairline text-xs text-usi-text-muted">
-                    <th scope="col" className="w-[36%] py-3 font-medium">開始時刻</th>
+                    <th scope="col" className="w-[41%] py-3 font-medium">開始時刻</th>
                     <th scope="col" className="py-3 text-right font-semibold text-[#44535c]">平日</th>
                     <th scope="col" className="py-3 text-right font-semibold text-[#67544b]">土日祝</th>
                   </tr>
                 </thead>
                 <tbody className="tabular-nums text-usi-text">
-                  <tr className="border-b border-usi-hairline">
-                    <th scope="row" className="py-3 font-normal text-usi-text-muted">
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <Sun aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                        17時前
-                      </span>
-                    </th>
-                    <td className="py-3 text-right font-semibold text-[#44535c]">¥14,000</td>
-                    <td className="py-3 text-right font-semibold text-[#67544b]">¥18,000</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="py-3 font-normal text-usi-text-muted">
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <Moon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                        17時以降
-                      </span>
-                    </th>
-                    <td className="py-3 text-right font-semibold text-[#44535c]">¥16,000</td>
-                    <td className="py-3 text-right font-semibold text-[#67544b]">¥20,000</td>
-                  </tr>
+                  {pricing.rows.map(({ start, weekday, weekend }, index) => {
+                    const Icon = index === 0 ? Sun : index === pricing.rows.length - 1 ? Moon : Sunset;
+                    return (
+                      <tr key={start} className="border-b border-usi-hairline last:border-0">
+                        <th scope="row" className="py-3 font-normal text-usi-text-muted">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <Icon aria-hidden="true" className="hidden h-4 w-4 shrink-0 min-[375px]:block" strokeWidth={1.5} />
+                            {start}
+                          </span>
+                        </th>
+                        <td className="py-3 text-right font-semibold text-[#44535c]">{weekday}</td>
+                        <td className="py-3 text-right font-semibold text-[#67544b]">{weekend}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
+              {pricing.notice && (
+                <p className="mt-3 text-sm leading-relaxed text-usi-text">{pricing.notice}</p>
+              )}
             </div>
 
             <div className="flex min-w-0 flex-col justify-center border-t border-usi-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="text-base font-semibold leading-relaxed text-usi-text md:text-lg">
-                ご希望の日付を選ぶと、<br className="hidden sm:block" />
-                開始時間ごとの料金を確認できます。
-              </p>
+              {!pricing.notice && (
+                <p className="text-base font-semibold leading-relaxed text-usi-text md:text-lg">
+                  日時ごとの料金を確認できます。
+                </p>
+              )}
               <a
                 href="https://reserve.united-studio.com/book?plan=9d4360eb-70d2-490c-82ec-970da927c1e3"
                 data-inline-booking

@@ -8,11 +8,12 @@ export function TrustSection() {
           <p className="flex items-center gap-5 font-mono text-[11px] tracking-[0.22em] text-usi-cream-muted">
             ONE ENGINEER <span aria-hidden="true" className="h-px flex-1 bg-usi-hairline-dark" />
           </p>
-          <h2 id="production-style-heading" className="mt-12 text-[clamp(2.6rem,6vw,5.25rem)] font-light leading-[1.28] tracking-tight md:mt-16">
+          <h2 id="production-style-heading" className="mt-12 text-[clamp(2.6rem,6vw,5.25rem)] max-[360px]:text-[2.3rem] font-light leading-[1.28] tracking-tight md:mt-16">
             <span className="block">録る人が、</span><span className="block pl-[1em] font-medium">仕上げる人。</span>
           </h2>
-          <p className="mt-9 max-w-sm text-sm leading-loose text-usi-cream-muted md:ml-auto md:mt-12 md:text-base">
-            録音から編集・ミックス・マスタリングまで、一人のエンジニアが一貫して担当します。
+          <p className="mt-9 max-w-md text-pretty text-sm leading-loose text-usi-cream-muted md:ml-auto md:mt-12 md:text-base">
+            録音から仕上げまで、<span className="inline-block">担当が変わることはありません。</span><br />
+            収録中に共有したイメージや歌声のニュアンスを、<span className="inline-block">そのまま音づくりに活かします。</span>
           </p>
         </div>
       </section>
@@ -27,13 +28,10 @@ export function TrustSection() {
                 99<span className="text-2xl md:text-3xl">%</span><span className="ml-1.5 text-base tracking-normal">以上</span>
               </span>
             </h2>
-            <div>
-              <p className="text-sm leading-relaxed">通常の2時間セッションをご利用のお客様の実績です。</p>
-              <Link href="/faq#time" className="mt-2 inline-block text-xs text-usi-text-muted underline underline-offset-4 hover:text-usi-accent-strong">収録時間についてのFAQ</Link>
-            </div>
+            <Link href="/faq#time" className="inline-flex min-h-11 items-center text-xs text-usi-text-muted underline underline-offset-4 hover:text-usi-accent-strong">収録時間についてのFAQ</Link>
           </div>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-usi-hairline pt-4">
-            <p className="text-sm text-usi-text-muted">初心者歓迎・完全予約制。プロ品質を、想像より身近に。</p>
+            <p className="text-sm text-usi-text-muted">初心者歓迎・完全予約制。<span className="inline-block">プロ品質を、想像より身近に。</span></p>
             <Link href="/guide" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-usi-accent-strong">
               初めての方へ・ご利用ガイド
             </Link>

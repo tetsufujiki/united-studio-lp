@@ -21,11 +21,11 @@ export function StickyCTABar() {
       frame = requestAnimationFrame(() => {
         frame = 0;
         const headerBottom = header!.getBoundingClientRect().bottom;
-        const dockTop = safeEdge!.getBoundingClientRect().top;
+        const safeBottom = safeEdge!.getBoundingClientRect().top;
         const passedHero = heroBooking!.getBoundingClientRect().bottom <= headerBottom;
         const inlineVisible = passedHero && inlineBookings.some((link) => {
           const { top, bottom } = link.getBoundingClientRect();
-          return top >= headerBottom && bottom <= dockTop;
+          return top >= headerBottom && bottom <= safeBottom;
         });
         setIsVisible(passedHero && !inlineVisible);
       });
@@ -49,7 +49,7 @@ export function StickyCTABar() {
 
   return (
     <>
-      <div data-rec-dock-clearance aria-hidden="true" className="pointer-events-none invisible fixed bottom-0 h-[calc(var(--rec-dock-height)+env(safe-area-inset-bottom))]" />
+      <div data-rec-dock-clearance aria-hidden="true" className="pointer-events-none invisible fixed bottom-0 h-[env(safe-area-inset-bottom)]" />
       {isVisible && (
         <div data-sticky-cta className="fixed inset-x-0 bottom-0 z-40 border-t border-usi-hairline-dark bg-usi-ink/95 px-4 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md md:px-8">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">

@@ -1,4 +1,4 @@
-'use client';
+import { twoHourPricing } from "@/lib/rec-pricing.mjs"
 import { CancellationAnswer } from "@/components/cancellation-answer"
 import { FileGuide } from "./file-guide"
 
@@ -9,6 +9,7 @@ import Image from "next/image";
 import { FooterSection } from "@/components/footer-section";
 
 export default function GuidePage() {
+  const pricing = twoHourPricing(process.env.REC_PRICE_EDITION)
   return (
     <main className="bg-usi-sand">
 
@@ -180,7 +181,7 @@ export default function GuidePage() {
 
           <div className="mt-10 rounded-sm border border-usi-hairline bg-white/40 px-5 md:px-8">
             {[
-              { icon: Wallet, label: '料金', value: '2時間 14,000円〜（日時・開始時刻により異なります）' },
+              { icon: Wallet, label: '料金', value: '2時間 14,000円〜（税込）' },
               { icon: SlidersHorizontal, label: 'サービス', value: 'ミックス・マスタリング込み' },
               { icon: Download, label: '受取', value: '通常のボーカル収録は当日完成を目指します' },
               { icon: Smile, label: '対象', value: '初心者歓迎' },
@@ -330,8 +331,8 @@ export default function GuidePage() {
             {/* Price rows */}
             <div>
               <table className="w-full border-collapse text-sm tabular-nums sm:text-base">
-                <caption className="pb-3 text-left text-lg font-semibold text-usi-cream">
-                  2時間の予約（税込）
+                <caption className="pb-3 text-balance text-left text-lg font-semibold text-usi-cream">
+                  {pricing.caption}
                 </caption>
                 <thead>
                   <tr className="border-y border-usi-hairline-dark text-usi-cream-muted">
@@ -341,10 +342,7 @@ export default function GuidePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { start: '17時前', weekday: '¥14,000', weekend: '¥18,000' },
-                    { start: '17時以降', weekday: '¥16,000', weekend: '¥20,000' },
-                  ].map(({ start, weekday, weekend }) => (
+                  {pricing.rows.map(({ start, weekday, weekend }) => (
                     <tr key={start} className="border-b border-usi-hairline-dark">
                       <th scope="row" className="whitespace-nowrap py-4 text-left font-medium text-usi-cream">{start}</th>
                       <td className="whitespace-nowrap py-4 text-right font-semibold text-[#bac5cc]">{weekday}</td>
@@ -353,9 +351,9 @@ export default function GuidePage() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-3 text-sm leading-relaxed text-usi-cream-muted">
-                料金は、ご予約の開始時刻で決まります。
-              </p>
+              {pricing.notice && (
+                <p className="mt-3 text-sm leading-relaxed text-usi-cream">{pricing.notice}</p>
+              )}
               <div className="mt-7 border-l-2 border-usi-accent bg-white/[0.06] px-5 py-5 md:px-6">
                 <p className="text-base font-semibold leading-relaxed text-usi-cream md:text-lg">
                   3時間以上の料金や空き状況は、

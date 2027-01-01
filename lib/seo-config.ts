@@ -24,6 +24,7 @@
  */
 
 import type { MetadataRoute } from 'next'
+import { twoHourPricing } from './rec-pricing.mjs'
 
 /**
  * Get the base URL for the site
@@ -49,22 +50,23 @@ export function getSitemapUrl(): string {
 export function getStaticPages(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl()
 
+  const updated = new Date(twoHourPricing(process.env.REC_PRICE_EDITION).modified)
   return [
     {
       url: baseUrl,
-      lastModified: new Date('2026-10-09'),
+      lastModified: updated,
       changeFrequency: 'weekly' as const,
       priority: 1.0,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: new Date('2026-10-09'),
+      lastModified: new Date('2026-12-31'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/guide`,
-      lastModified: new Date('2026-10-09'),
+      lastModified: updated,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },

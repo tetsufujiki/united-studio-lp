@@ -1,12 +1,20 @@
 import { ChevronDown } from "lucide-react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 
 export function HeroSection() {
+  const common = { fill: true, sizes: "100vw", alt: "" };
+  const mobile = getImageProps({ ...common, src: "/assets/studio-mobile.jpg" }).props;
+  const desktop = getImageProps({ ...common, src: "/assets/studio-desktop.jpg",
+    loading: "eager", fetchPriority: "high", className: "object-cover object-center",
+    style: { filter: "brightness(0.62) contrast(1.05) saturate(0.9)" },
+  }).props;
   return (
     <section id="hero" className="relative min-h-[85svh] overflow-hidden bg-usi-ink md:min-h-[90svh]">
       <div className="pointer-events-none absolute inset-0">
-        <Image src="/assets/studio-mobile.jpg" alt="Professional recording studio" fill className="object-cover object-center md:hidden" style={{ filter: "brightness(0.62) contrast(1.05) saturate(0.9)" }} priority sizes="100vw" />
-        <Image src="/assets/studio-desktop.jpg" alt="Professional recording studio" fill className="hidden object-cover object-center md:block" style={{ filter: "brightness(0.62) contrast(1.05) saturate(0.9)" }} priority sizes="100vw" />
+        <picture>
+          <source media="(width < 48rem)" srcSet={mobile.srcSet ?? mobile.src} sizes={mobile.sizes} />
+          <img {...desktop} alt="" />
+        </picture>
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(13,15,20,0.92) 0%, rgba(13,15,20,0.55) 40%, rgba(13,15,20,0.35) 70%, rgba(13,15,20,0.45) 100%)" }} />
       </div>
 
@@ -20,8 +28,8 @@ export function HeroSection() {
             完成まで、その日に。
           </h1>
           <p className="mt-6 max-w-xl max-[360px]:mt-4 text-pretty text-sm leading-relaxed text-usi-cream/85 md:text-base">
-            東京都板橋区の、エンジニア付きレコーディングスタジオです。<br />
-            ボーカルのみの録音にも対応し、ミックス・マスタリングまで一人のエンジニアが担当します。
+            東京都板橋区の、エンジニア付き<wbr /><span className="inline-block">レコーディングスタジオです。</span><br />
+            ボーカルのみの録音にも対応し、ミックス・<span className="inline-block">マスタリングまで</span>一人のエンジニアが<span className="inline-block">担当します。</span>
           </p>
           <div className="mt-9 flex flex-col gap-3 max-[360px]:mt-5 sm:flex-row sm:items-center md:mt-10">
             <a data-booking-position="hero" href="https://reserve.united-studio.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-usi-booking px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-usi-booking-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-usi-cream md:min-h-[52px] md:text-base">
