@@ -7,7 +7,9 @@ if (preview && (process.env.USI_STAGE !== 'validation' || !['january', 'announce
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  env: { REC_PRICE_EDITION: preview || pricingEdition() },
+  env: { REC_PRICE_EDITION: preview || process.env.REC_STATIC_EDITION || pricingEdition() },
+  // The three exports share one client bundle and Next navigation protocol.
+  ...(process.env.REC_STATIC_BUILD_ID ? { generateBuildId: () => process.env.REC_STATIC_BUILD_ID } : {}),
   ...(process.env.USI_STATIC === '1' ? {output:'export'} : {}),
   typescript: {
     ignoreBuildErrors: true,

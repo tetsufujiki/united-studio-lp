@@ -12,9 +12,11 @@
 4. 本番用生成の確認だけなら `USI_STAGE=production node delivery/build.mjs` → `node delivery/integrity.mjs production`。別ステージのoutと混用しない。配信前は必ず新規ビルド。USI_STATICはビルド内部で有効化、通常のNext.jsは維持。GA4/GTMの既存IDを継承し、本番HTTPS・正規ホストだけ計測。USI_STAGE未指定時のみVERCEL_ENVを参照。広告試験送信はしない。
 5. /、/guide、/faq、robots、sitemap、404、JSON-LD、OGP、予約とLINE、計測除外、PC/スマホの背景・動き・写真を確認。料金・告知の公開日は運用資料と突合し、未解禁の変更が含まれる場合は停止。文言検査だけで公開しない。
 
-## 2時間料金の切り替え（2027年・日本時間）
+## 料金表示の切り替え（2027年・日本時間）
 
-ビルド時に1月9日までの期限案内、1月10日からの告知、2月1日からの新料金表を選択する。配信済みHTMLは日時では変化しない。各切替日には承認後に再ビルド・公開し、TOP・ガイドの表とReserveの該当利用日の見積りを照合する。
+本番ビルドは当日版と残りの版を同じNextビルドIDで静的生成する。1月10日0時からは現行の2時間総額表＋予告、2月1日0時からは時間単価表（予約は2時間から）。Workerの時計でリクエスト時にTOP・ガイド・Next遷移用データ・sitemapを同じ版に振り分ける。開いたままのページは再読み込みで更新。端末時計、Cron、再デプロイは不要。
+
+`out` と同時に生成した `work/price-assets.json` を必ず同一ビルドで利用。後続版はハッシュ別に配置し、外部からの /__rec-rates/* は404。検証版を混ぜない。切替日をまたぐ再公開では新規ビルドと照合を行う。2月以降のビルドに旧版は含めない。切替後にそれ以前のスケジュール未対応Workerへ戻すと旧料金が出るため、復旧時も表示を確認する。
 先行確認は `USI_STAGE=validation USI_PRICE_PREVIEW=announcement node delivery/build.mjs`（january / announcement / february）。本番では版の指定不可。検証用成果物は公開しない。
 
 ## 資産と更新

@@ -330,13 +330,19 @@ export default function GuidePage() {
           <div className="mt-12 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Price rows */}
             <div>
+              {pricing.hourly && (
+                <p className="mb-4 text-sm leading-relaxed text-usi-cream">
+                  <strong className="inline-block text-base">ご予約は2時間から。</strong>
+                  <span className="inline-block">料金は1時間ごとに計算します。</span>
+                </p>
+              )}
               <table className="w-full border-collapse text-sm tabular-nums sm:text-base">
                 <caption className="pb-3 text-balance text-left text-lg font-semibold text-usi-cream">
                   {pricing.caption}
                 </caption>
                 <thead>
                   <tr className="border-y border-usi-hairline-dark text-usi-cream-muted">
-                    <th scope="col" className="py-3 text-left font-medium">開始時刻</th>
+                    <th scope="col" className="py-3 text-left font-medium">{pricing.column}</th>
                     <th scope="col" className="py-3 text-right font-semibold text-[#bac5cc]">平日</th>
                     <th scope="col" className="py-3 text-right font-semibold text-[#c9c1b8]">土日祝</th>
                   </tr>
@@ -351,12 +357,18 @@ export default function GuidePage() {
                   ))}
                 </tbody>
               </table>
+              {pricing.hourly && (
+                <p className="mt-4 text-sm leading-relaxed text-usi-cream-muted">
+                  例：平日16時から2時間のご予約<br />
+                  7,000円＋8,000円＝<strong className="inline-block text-usi-cream">15,000円（税込）</strong>
+                </p>
+              )}
               {pricing.notice && (
-                <p className="mt-3 text-sm leading-relaxed text-usi-cream">{pricing.notice}</p>
+                <p className="mt-3 whitespace-pre-line text-balance text-sm leading-relaxed text-usi-cream">{pricing.notice}</p>
               )}
               <div className="mt-7 border-l-2 border-usi-accent bg-white/[0.06] px-5 py-5 md:px-6">
                 <p className="text-base font-semibold leading-relaxed text-usi-cream md:text-lg">
-                  3時間以上の料金や空き状況は、
+                  {pricing.hourly ? '合計料金や空き状況は、' : '3時間以上の料金や空き状況は、'}
                   <a
                     href="https://reserve.united-studio.com/"
                     className="group inline-flex min-h-11 items-center gap-2 text-usi-accent underline underline-offset-4 transition-colors hover:text-usi-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-usi-accent"

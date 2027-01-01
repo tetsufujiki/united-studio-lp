@@ -1,4 +1,6 @@
 import {DurableObject} from 'cloudflare:workers'
+import {serveAsset} from './price-assets.mjs'
+import schedule from '../work/price-assets.json'
 import {refresh,readSnapshot} from './reviews.mjs'
 export class ReviewCache extends DurableObject {
  async update(){
@@ -18,7 +20,6 @@ export class ReviewCache extends DurableObject {
 const cache=env=>env.REVIEWS.get(env.REVIEWS.idFromName('public-v1'))
 export async function serve(req,env){
  const url=new URL(req.url),path=url.pathname
- if(path==='/index') return env.ASSETS.fetch(new Request(new URL('/',url),{method:req.method}))
  if(['/guide/','/faq/','/index/'].includes(path)){
   url.pathname=path.slice(0,-1)
   return Response.redirect(url,308)
@@ -27,7 +28,7 @@ export async function serve(req,env){
   const missing=await env.ASSETS.fetch(new URL('/missing-usi-404',url).href)
   return new Response(req.method==='HEAD'?null:missing.body,{status:404,headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'no-store'}})
  }
- if(!['/api/reviews','/api/reviews/health'].includes(path))return env.ASSETS.fetch(req)
+ if(!['/api/reviews','/api/reviews/health'].includes(path))return serveAsset(req,env.ASSETS,schedule)
  const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex'}
  if(req.method!=='GET')return new Response(null,{status:405,headers})
  try{

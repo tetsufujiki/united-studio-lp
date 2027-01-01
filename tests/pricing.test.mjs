@@ -37,20 +37,24 @@ test('build editions change at midnight in Japan', () => {
   ]) assert.equal(pricingEdition(new Date(time)), edition)
 })
 
-test('keeps announcements separate from the effective two-hour table', () => {
+test('January announcement keeps the current table and distinguishes the February policy', () => {
   assert.match(text, /1月31日ご利用分まで/)
-  assert.doesNotMatch(text, /15,000|19,000/)
-  const content = edition => renderEdition(edition).html.replace(/<[^>]*>/g, '')
-  const notice = content('announcement')
-  assert.match(notice, /17時前¥14,000¥18,000/)
-  assert.match(notice, /2027年2月1日ご利用分.*16:00・16:30開始は平日15,000円、土日祝19,000円/)
-  const feb = content('february')
-  assert.match(feb, /平日・15:30までの開始の場合.*初回LINEクーポン適用で ¥12,000〜/)
-  assert.match(feb, /15:30まで¥14,000¥18,00016:00・16:30¥15,000¥19,00017:00以降¥16,000¥20,000/)
-  assert.doesNotMatch(feb, /1月31日|17時前/)
+  assert.doesNotMatch(text, /15,000|19,000|1時間ごと/)
+  const notice = renderEdition('announcement').html
+  assert.equal(notice.match(/<table[\s\S]*?<\/table>/)[0], html.match(/<table[\s\S]*?<\/table>/)[0])
+  assert.match(notice, /2027年2月1日ご利用分から、\n1時間ごと.*\nご予約は引き続き2時間から/)
+  assert.doesNotMatch(notice, /¥7,000|¥9,000/)
 })
 
-test('does not switch pricing at request time', () => {
+test('February leads with a two-hour total and minimum before showing hourly rates', () => {
+  const feb = renderEdition('february').html.replace(/<[^>]*>/g, '')
+  assert.match(feb, /2時間の予約（税込）¥14,000〜平日・15:30までの開始の場合.*初回LINEクーポン適用で ¥12,000〜/)
+  assert.match(feb, /ご予約は2時間から。料金は1時間ごとに計算します。時間帯別料金（1時間あたり・税込）時間帯平日土日祝13:00〜¥7,000¥9,00017:00〜¥8,000¥10,000/)
+  assert.doesNotMatch(feb, /1月31日|17時前|¥15,000|¥19,000/)
+  assert.match(feb, /2時間の空き状況を見る3時間以上・全コースの料金を見る/)
+})
+
+test('Next page stays static; the Worker selects a prebuilt export', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8')
   assert.doesNotMatch(page, /connection\(|new Date\(|isNewPricingVisible/)
 })

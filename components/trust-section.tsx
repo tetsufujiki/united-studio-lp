@@ -13,7 +13,7 @@ export function TrustSection() {
           </h2>
           <p className="mt-9 max-w-md text-pretty text-sm leading-loose text-usi-cream-muted md:ml-auto md:mt-12 md:text-base">
             録音から仕上げまで、<span className="inline-block">担当が変わることはありません。</span><br />
-            収録中に共有したイメージや歌声のニュアンスを、<span className="inline-block">そのまま音づくりに活かします。</span>
+            収録中に共有したイメージや、<span className="inline-block">歌声のニュアンスを、</span><span className="inline-block">そのまま音づくりに活かします。</span>
           </p>
         </div>
       </section>
